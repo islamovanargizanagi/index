@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Marketing — Week 4: Planning Your Content</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f0e8;
+    --ink: #1a1410;
+    --maroon: #5c1a2e;
+    --gold: #c8922a;
+    --cream: #faf7f2;
+    --light: #e8e2d6;
+    --muted: #7a6e60;
+    --red: #c0392b;
+    --border: rgba(92,26,46,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: var(--maroon);
+    height: 52px;
+    display: flex; align-items: center;
+    padding: 0 1.5rem;
+    gap: 0.5rem;
+    overflow-x: auto;
+  }
+  nav::-webkit-scrollbar { height: 0; }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 0.85rem;
+    color: #fff; letter-spacing: 2px; text-transform: uppercase;
+    white-space: nowrap; margin-right: 1rem; flex-shrink: 0;
+    opacity: 0.8;
+  }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.65); font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.5px;
+    padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+    flex-shrink: 0; transition: all 0.2s;
+  }
+  nav button:hover, nav button.active {
+    background: rgba(255,255,255,0.18); color: #fff;
+  }
+  .progress-bar {
+    position: absolute; bottom: 0; left: 0; height: 3px;
+    background: var(--gold); width: 0%; transition: width 0.4s ease;
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh; padding: 100px 5vw 80px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .inner { width: 100%; max-width: 1000px; margin: 0 auto; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* LABELS & TITLES */
+  .sec-label {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::after { content: ''; display: block; width: 24px; height: 1.5px; background: var(--gold); }
+
+  h1, h2 { font-family: 'Syne', sans-serif; font-weight: 800; line-height: 1; }
+  h1 { font-size: clamp(3rem, 8vw, 7rem); }
+  h2 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.5px; }
+
+  .serif { font-family: 'Instrument Serif', serif; font-style: italic; }
+
+  .divider {
+    width: 48px; height: 3px; background: var(--maroon);
+    margin: 1.2rem 0 2rem;
+  }
+  .divider.gold { background: var(--gold); }
+
+  .body-text {
+    font-size: 0.95rem; line-height: 1.75; color: #444;
+    max-width: 760px;
+  }
+
+  .cite {
+    font-size: 0.7rem; color: var(--muted); font-style: italic;
+    margin-top: 0.4rem; display: block;
+  }
+
+  /* ─── HERO ─── */
+  #s0 {
+    background: var(--maroon);
+    padding-top: 52px;
+  }
+  #s0 .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-week {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 6px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  #s0 h1 { color: #fff; }
+  #s0 h1 span { color: var(--gold); }
+  .hero-sub {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 1.25rem; color: rgba(255,255,255,0.7);
+    line-height: 1.6; margin-top: 1.5rem; max-width: 420px;
+  }
+  .hero-objectives {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 2rem;
+  }
+  .hero-objectives h3 {
+    font-family: 'Syne', sans-serif; font-size: 0.8rem;
+    font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.25rem;
+  }
+  .obj-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .obj-item:last-child { border-bottom: none; }
+  .obj-num {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem;
+    font-weight: 800; color: var(--gold); flex-shrink: 0; line-height: 1;
+  }
+  .obj-item p { font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+  /* ─── WHAT IS CM ─── */
+  #s1 { background: var(--cream); }
+  .definition-block {
+    background: var(--maroon); color: #fff;
+    border-radius: 16px; padding: 2.5rem;
+    margin: 1.5rem 0 2rem;
+    position: relative; overflow: hidden;
+  }
+  .definition-block::before {
+    content: '"';
+    position: absolute; top: -1rem; left: 1.5rem;
+    font-family: 'Instrument Serif', serif; font-size: 10rem;
+    color: rgba(255,255,255,0.06); line-height: 1;
+  }
+  .definition-block p {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 1.3rem; line-height: 1.6; position: relative;
+  }
+  .definition-block .attr {
+    margin-top: 1rem; font-size: 0.8rem; color: var(--gold);
+    font-style: normal; font-family: 'DM Sans', sans-serif;
+    font-weight: 600; letter-spacing: 1px;
+  }
+  .history-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 2rem; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .history-item {
+    padding: 1.25rem; border-right: 1px solid var(--border);
+    background: #fff; transition: background 0.3s;
+  }
+  .history-item:last-child { border-right: none; }
+  .history-item:hover { background: var(--maroon); }
+  .history-item:hover .h-year, .history-item:hover .h-desc { color: #fff; }
+  .h-year {
+    font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+    color: var(--maroon); margin-bottom: 0.4rem; transition: color 0.3s;
+  }
+  .h-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; transition: color 0.3s; }
+
+  /* ─── CYCLE ─── */
+  #s2 { background: var(--bg); }
+  .cycle-wrapper {
+    display: flex; align-items: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .cycle-visual {
+    flex: 0 0 300px; height: 300px; position: relative;
+  }
+  .cycle-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px; height: 110px; background: var(--maroon);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .cycle-center span {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem; font-weight: 700;
+    color: #fff; letter-spacing: 1px; text-transform: uppercase; line-height: 1.4;
+  }
+  .cycle-node {
+    position: absolute; width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 700;
+    color: #fff; cursor: default; transition: transform 0.3s;
+    text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.3;
+  }
+  .cycle-node:hover { transform: scale(1.1); }
+  .cycle-ring {
+    position: absolute; top: 50%; left: 50%;
+    width: 260px; height: 260px; border-radius: 50%;
+    border: 1px dashed rgba(92,26,46,0.2);
+    transform: translate(-50%, -50%);
+  }
+  .c1 { background: #5c1a2e; top: 10px; left: 50%; transform: translateX(-50%); }
+  .c2 { background: #8b2e47; top: 50%; right: 5px; transform: translateY(-50%); }
+  .c3 { background: #a8425c; bottom: 10px; left: 50%; transform: translateX(-50%); }
+  .c4 { background: #c8922a; bottom: 30%; left: 5px; }
+  .c5 { background: #7a4a1e; top: 30%; left: 5px; }
+  .cycle-list { flex: 1; }
+  .cycle-step {
+    display: flex; gap: 1.25rem; margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem; border-radius: 10px;
+    border: 1px solid var(--border); background: #fff;
+    transition: all 0.3s; cursor: default;
+  }
+  .cycle-step:hover { border-color: var(--maroon); background: var(--maroon); }
+  .cycle-step:hover .cs-title { color: var(--gold); }
+  .cycle-step:hover .cs-body { color: rgba(255,255,255,0.8); }
+  .cs-num {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+    color: var(--maroon); flex-shrink: 0; transition: color 0.3s;
+  }
+  .cycle-step:hover .cs-num { color: var(--gold); }
+  .cs-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.2rem; transition: color 0.3s; }
+  .cs-body { font-size: 0.8rem; color: var(--muted); line-height: 1.5; transition: color 0.3s; }
+
+  /* ─── STRATEGY ─── */
+  #s3 { background: var(--cream); }
+  .strategy-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;
+  }
+  .sq-card {
+    background: #fff; border-radius: 12px; padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border); transition: all 0.3s; cursor: default;
+  }
+  .sq-card:hover {
+    border-color: var(--maroon);
+    box-shadow: 0 8px 24px rgba(92,26,46,0.1);
+    transform: translateY(-3px);
+  }
+  .sq-q {
+    font-style: italic; font-size: 0.82rem; color: var(--maroon);
+    font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .sq-a { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── THEMES ─── */
+  #s4 { background: var(--bg); }
+  .brand-flow-row {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2rem 0; flex-wrap: wrap;
+  }
+  .bf-box {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.5rem; text-align: center; min-width: 140px;
+  }
+  .bf-box.active { background: var(--maroon); border-color: var(--maroon); }
+  .bf-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .bf-box.active .bf-label { color: rgba(255,255,255,0.6); }
+  .bf-val { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.2rem; color: var(--ink); }
+  .bf-box.active .bf-val { color: #fff; }
+  .bf-arrow { font-size: 1.2rem; color: var(--muted); }
+  .examples-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+  .example-card {
+    border-radius: 14px; padding: 1.75rem; border: 1px solid var(--border);
+  }
+  .example-card.coke { background: var(--maroon); }
+  .example-card.energy { background: #1a3a2e; }
+  .ex-brand {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .example-card.coke .ex-brand { color: var(--gold); }
+  .example-card.energy .ex-brand { color: #5eca8f; }
+  .ex-essence {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 1.4rem; color: #fff; margin-bottom: 1.25rem; line-height: 1.3;
+  }
+  .ex-themes { display: flex; flex-direction: column; gap: 0.5rem; }
+  .ex-theme {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 0.6rem 1rem;
+    font-size: 0.82rem; color: #fff; display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  /* ─── AUDIT ─── */
+  #s5 { background: var(--cream); }
+  .audit-steps { margin-top: 1.5rem; }
+  .audit-step {
+    display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem;
+    margin-bottom: 1.25rem; align-items: start;
+  }
+  .audit-num-col { text-align: center; }
+  .audit-num {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--maroon); color: #fff;
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+  }
+  .audit-num-col::after {
+    content: ''; display: block; width: 2px; height: calc(100% + 1.25rem);
+    background: var(--border); margin: 0.5rem auto 0;
+  }
+  .audit-step:last-child .audit-num-col::after { display: none; }
+  .audit-body {
+    background: #fff; border-radius: 12px; padding: 1.5rem;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .audit-body:hover { border-color: var(--maroon); box-shadow: 0 6px 20px rgba(92,26,46,0.08); }
+  .audit-body h4 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--maroon); margin-bottom: 0.6rem;
+  }
+  .audit-body p { font-size: 0.85rem; color: #555; line-height: 1.65; }
+  .checklist { margin-top: 0.75rem; }
+  .checklist li {
+    font-size: 0.8rem; color: #555; list-style: none;
+    padding: 0.3rem 0; border-bottom: 1px dashed var(--light);
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+  .checklist li::before { content: '✓'; color: var(--maroon); font-weight: 700; flex-shrink: 0; }
+
+  /* ─── WORKFLOW ─── */
+  #s6 { background: var(--bg); }
+  .workflow-phases {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem;
+  }
+  .phase-card {
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); background: #fff; transition: transform 0.3s;
+  }
+  .phase-card:hover { transform: translateY(-5px); }
+  .phase-header {
+    padding: 1.5rem; background: var(--maroon); color: #fff; text-align: center;
+  }
+  .phase-header .ph-num {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    color: rgba(255,255,255,0.2); line-height: 1; display: block;
+  }
+  .phase-header h4 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 2px; text-transform: uppercase;
+  }
+  .phase-body { padding: 1.25rem; }
+  .phase-body p { font-size: 0.83rem; color: #555; line-height: 1.6; }
+  .phase-roles { margin-top: 1rem; }
+  .role-tag {
+    display: inline-block; background: var(--light);
+    border-radius: 4px; padding: 3px 10px;
+    font-size: 0.72rem; font-weight: 600; color: var(--maroon);
+    margin: 3px 3px 0 0;
+  }
+  .workflow-visual {
+    margin-top: 2rem; background: #fff; border-radius: 12px;
+    padding: 1.5rem; border: 1px solid var(--border); overflow-x: auto;
+  }
+  .workflow-visual h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+  .wf-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .wf-role {
+    width: 100px; font-size: 0.75rem; font-weight: 700;
+    color: var(--maroon); flex-shrink: 0; text-align: right; padding-right: 0.75rem;
+    border-right: 2px solid var(--border);
+  }
+  .wf-tasks { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .wf-task {
+    padding: 4px 12px; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 600; color: #fff;
+  }
+  .wf-w { background: #5c1a2e; }
+  .wf-e { background: #2e5c1a; }
+  .wf-d { background: #1a3a5c; }
+  .wf-s { background: #5c4a1a; }
+
+  /* ─── FORMATS ─── */
+  #s7 { background: var(--cream); }
+  .formats-intro { font-size: 0.92rem; line-height: 1.75; color: #444; max-width: 720px; margin-bottom: 2rem; }
+  .format-matrix {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1rem; margin-top: 1rem;
+  }
+  .fm-quadrant {
+    border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); background: #fff;
+    position: relative; overflow: hidden;
+  }
+  .fm-quadrant::before {
+    content: attr(data-corner);
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+  }
+  .fm-q1::before { background: rgba(92,26,46,0.1); color: var(--maroon); }
+  .fm-q2::before { background: rgba(200,146,42,0.1); color: var(--gold); }
+  .fm-q3::before { background: rgba(92,26,46,0.1); color: var(--maroon); }
+  .fm-q4::before { background: rgba(200,146,42,0.1); color: var(--gold); }
+  .fm-quadrant h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: var(--maroon); margin-bottom: 0.75rem;
+  }
+  .fm-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .fm-tag {
+    background: var(--light); border-radius: 20px; padding: 4px 12px;
+    font-size: 0.72rem; color: var(--ink);
+  }
+  .fm-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.5; }
+
+  /* ─── CALENDAR ─── */
+  #s8 { background: var(--bg); }
+  .cal-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .cal-card {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .cal-head {
+    padding: 1.25rem 1.5rem; background: var(--maroon);
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
+  }
+  .cal-body { background: #fff; padding: 1.5rem; }
+  .cal-body ul { list-style: none; }
+  .cal-body ul li {
+    padding: 0.6rem 0; border-bottom: 1px solid var(--light);
+    font-size: 0.83rem; color: #444; display: flex; gap: 0.75rem; line-height: 1.5;
+  }
+  .cal-body ul li:last-child { border-bottom: none; }
+  .cal-bullet { color: var(--maroon); font-weight: 700; flex-shrink: 0; }
+  .cal-demo {
+    margin-top: 1.5rem; background: #fff; border-radius: 12px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .cal-demo-head {
+    background: var(--maroon); color: #fff;
+    display: grid; grid-template-columns: 120px repeat(6, 1fr);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .cal-demo-head div, .cal-row div {
+    padding: 0.6rem 0.75rem; border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .cal-row {
+    display: grid; grid-template-columns: 120px repeat(6, 1fr);
+    font-size: 0.72rem; border-bottom: 1px solid var(--light);
+  }
+  .cal-row:last-child { border-bottom: none; }
+  .cal-row .platform { font-weight: 700; color: var(--maroon); background: var(--light); }
+  .cal-cell { color: #555; font-size: 0.68rem; line-height: 1.4; }
+  .cal-cell.filled { background: rgba(92,26,46,0.05); }
+
+  /* ─── CREATION ─── */
+  #s9 { background: var(--cream); }
+  .creation-steps { margin-top: 2rem; }
+  .cr-step {
+    display: flex; gap: 1.5rem; margin-bottom: 1rem; align-items: flex-start;
+  }
+  .cr-num-wrap { flex-shrink: 0; width: 48px; }
+  .cr-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--maroon);
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+    color: var(--maroon); display: flex; align-items: center; justify-content: center;
+  }
+  .cr-body {
+    flex: 1; padding: 1.1rem 1.5rem; background: #fff;
+    border-radius: 10px; border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .cr-body:hover { border-color: var(--maroon); transform: translateX(6px); }
+  .cr-body h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: var(--maroon); margin-bottom: 0.35rem;
+  }
+  .cr-body p { font-size: 0.82rem; color: #555; line-height: 1.6; }
+  .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 2rem; }
+  .rule-card {
+    background: var(--maroon); border-radius: 10px; padding: 1.1rem;
+    transition: transform 0.2s;
+  }
+  .rule-card:hover { transform: scale(1.03); }
+  .rule-card p { font-size: 0.78rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .rule-card p strong { color: var(--gold); display: block; margin-bottom: 0.25rem; }
+
+  /* ─── CHANNELS ─── */
+  #s10 { background: var(--bg); }
+  .channel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .channel-card {
+    background: #fff; border-radius: 12px; padding: 1.25rem;
+    border: 1px solid var(--border); transition: all 0.3s;
+    text-align: center;
+  }
+  .channel-card:hover { border-color: var(--maroon); transform: translateY(-4px); box-shadow: 0 10px 24px rgba(92,26,46,0.1); }
+  .ch-platform {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+    color: var(--maroon); margin: 0.5rem 0 0.25rem;
+  }
+  .ch-freq { font-size: 0.78rem; color: var(--muted); }
+  .ch-icon { font-size: 1.8rem; }
+  .audience-note {
+    margin-top: 2rem; padding: 1.25rem 1.5rem;
+    background: var(--maroon); border-radius: 12px; color: #fff;
+    font-size: 0.88rem; line-height: 1.65;
+  }
+  .audience-note strong { color: var(--gold); }
+
+  /* ─── APPROACH ─── */
+  #s11 { background: var(--cream); }
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .app-card {
+    border-radius: 14px; padding: 2rem; border: 1px solid var(--border); background: #fff;
+    position: relative; overflow: hidden; transition: all 0.3s;
+  }
+  .app-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(92,26,46,0.12); }
+  .app-type {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
+    background: var(--maroon); display: inline-block; padding: 4px 12px;
+    border-radius: 4px; margin-bottom: 1rem;
+  }
+  .app-card h4 {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+    color: var(--maroon); margin-bottom: 0.75rem;
+  }
+  .app-card p { font-size: 0.85rem; color: #555; line-height: 1.65; }
+  .app-example {
+    margin-top: 0.75rem; padding: 0.75rem;
+    background: var(--bg); border-radius: 8px;
+    font-size: 0.78rem; color: var(--muted); font-style: italic;
+  }
+
+  /* ─── MEASURING ─── */
+  #s12 { background: var(--bg); }
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .metric-cat {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+    transition: transform 0.3s;
+  }
+  .metric-cat:hover { transform: translateY(-4px); }
+  .mc-head {
+    padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .mc-head.ub { background: #5c1a2e; }
+  .mc-head.en { background: #2e5c1a; }
+  .mc-head.seo { background: #1a3a5c; }
+  .mc-head.rev { background: #5c4a1a; }
+  .mc-head h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: #fff; letter-spacing: 1px;
+  }
+  .mc-icon { font-size: 1.4rem; }
+  .mc-body { background: #fff; padding: 1.25rem; }
+  .mc-item { padding: 0.5rem 0; border-bottom: 1px solid var(--light); }
+  .mc-item:last-child { border-bottom: none; }
+  .mc-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+  .mc-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+
+  /* ─── THREE Cs ─── */
+  #s13 { background: var(--cream); }
+  .three-c-tabs { display: flex; gap: 0; margin-top: 2rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .c-tab {
+    flex: 1; padding: 1.25rem; background: #fff; cursor: pointer;
+    border-right: 1px solid var(--border); transition: all 0.2s; text-align: center;
+  }
+  .c-tab:last-child { border-right: none; }
+  .c-tab.active, .c-tab:hover { background: var(--maroon); }
+  .c-tab .ct-letter {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    color: var(--maroon); transition: color 0.2s; display: block; line-height: 1;
+  }
+  .c-tab.active .ct-letter, .c-tab:hover .ct-letter { color: var(--gold); }
+  .c-tab .ct-name {
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--muted); margin-top: 0.25rem; transition: color 0.2s;
+  }
+  .c-tab.active .ct-name, .c-tab:hover .ct-name { color: rgba(255,255,255,0.8); }
+  .c-content { margin-top: 1.5rem; }
+  .c-panel { display: none; }
+  .c-panel.active { display: block; }
+  .c-panel-inner {
+    background: #fff; border-radius: 12px; padding: 2rem;
+    border: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .cp-def {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 1.1rem; line-height: 1.6; color: var(--maroon);
+    border-left: 3px solid var(--maroon); padding-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .cp-body { font-size: 0.85rem; color: #555; line-height: 1.7; }
+  .cp-points { margin-top: 1rem; list-style: none; }
+  .cp-points li {
+    font-size: 0.82rem; color: #444; padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--light); display: flex; gap: 0.5rem;
+  }
+  .cp-points li:last-child { border-bottom: none; }
+  .cp-points li::before { content: '→'; color: var(--maroon); flex-shrink: 0; font-weight: 700; }
+  .cp-visual {
+    background: var(--maroon); border-radius: 10px; padding: 1.5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .cp-visual h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+  }
+  .cp-item { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.6rem; }
+  .cp-item p { font-size: 0.8rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+  /* ─── TOOLS ─── */
+  #s14 { background: var(--bg); }
+  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .tool-card {
+    background: #fff; border-radius: 12px; padding: 1.4rem;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .tool-card:hover {
+    border-color: var(--maroon); transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(92,26,46,0.1);
+  }
+  .tool-cat {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .tool-name {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--maroon); margin-bottom: 0.4rem;
+  }
+  .tool-desc { font-size: 0.78rem; color: #666; line-height: 1.5; }
+
+  /* ─── ACTIVITY ─── */
+  /* ─── ACTIVITY — light readable redesign ─── */
+  #s17 { background: var(--bg); }
+  #s17 h2 { color: var(--maroon); }
+  #s17 h2 span { color: var(--gold); }
+
+  .activity-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .activity-intro-badge {
+    display: inline-block; background: var(--maroon); color: var(--gold);
+    font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; padding: 5px 14px;
+    border-radius: 20px; margin-bottom: 0.75rem;
+  }
+
+  /* Timer — dark card for contrast */
+  .activity-timer {
+    background: var(--maroon); border-radius: 14px;
+    padding: 1.25rem 1.75rem; text-align: center; min-width: 170px;
+    box-shadow: 0 8px 24px rgba(92,26,46,0.25);
+  }
+  .timer-label { font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .timer-display {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    color: #fff; margin: 0.25rem 0; cursor: pointer; line-height: 1;
+  }
+  .timer-sub { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+  .timer-btn { display: flex; gap: 0.5rem; margin-top: 0.75rem; justify-content: center; }
+  .timer-btn button {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 0.75rem;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; font-weight: 600;
+  }
+  .timer-btn button:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+
+  /* Brand picker */
+  .brand-picker {
+    background: #fff; border-radius: 12px; border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+  }
+  .brand-picker h5 {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--maroon); margin-bottom: 0.75rem;
+  }
+  .bp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .bp-tag {
+    background: var(--light); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 16px; font-size: 0.8rem;
+    color: var(--ink); cursor: pointer; transition: all 0.2s; font-weight: 500;
+  }
+  .bp-tag:hover { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+  .bp-tag.selected { background: var(--maroon); border-color: var(--maroon); color: var(--gold); font-weight: 700; }
+
+  /* Phase cards */
+  .activity-phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .ap-card {
+    background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--maroon);
+    border-radius: 12px; padding: 1.35rem; transition: all 0.3s; cursor: default;
+  }
+  .ap-card:hover { border-top-color: var(--gold); box-shadow: 0 8px 24px rgba(92,26,46,0.1); transform: translateY(-3px); }
+  .ap-time {
+    font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+    background: var(--maroon); display: inline-block; padding: 3px 10px;
+    border-radius: 4px; margin-bottom: 0.65rem;
+  }
+  .ap-title {
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800;
+    color: var(--maroon); margin-bottom: 0.75rem; line-height: 1.25;
+  }
+  .ap-task { font-size: 0.78rem; color: #444; line-height: 1.6; }
+  .ap-task li { margin-bottom: 0.35rem; list-style: none; padding-left: 1.1rem; position: relative; }
+  .ap-task li::before { content: '→'; position: absolute; left: 0; color: var(--maroon); font-weight: 700; font-size: 0.72rem; }
+
+  /* Deliverables */
+  .deliverable-box {
+    background: var(--maroon); border-radius: 14px; padding: 2rem; margin-top: 0.5rem;
+  }
+  .deliverable-box h3 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 1.25rem; letter-spacing: 1px;
+  }
+  .del-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .del-item { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 1.1rem; }
+  .del-item h5 {
+    font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.45rem;
+  }
+  .del-item p { font-size: 0.78rem; color: rgba(255,255,255,0.85); line-height: 1.55; }
+
+  /* ─── SUMMARY ─── */
+  #s18 { background: var(--cream); }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .sum-card {
+    background: #fff; border-radius: 12px; padding: 1.5rem;
+    border: 1px solid var(--border); text-align: center; transition: all 0.3s;
+  }
+  .sum-card:hover { background: var(--maroon); border-color: var(--maroon); transform: translateY(-4px); }
+  .sum-card:hover h4 { color: var(--gold); }
+  .sum-card:hover p { color: rgba(255,255,255,0.8); }
+  .sum-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .sum-card h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700;
+    color: var(--maroon); margin-bottom: 0.5rem; transition: color 0.3s;
+  }
+  .sum-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; transition: color 0.3s; }
+  .home-task {
+    margin-top: 2.5rem; padding: 1.5rem 2rem;
+    background: var(--maroon); border-radius: 14px; color: #fff;
+    display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .ht-label {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem;
+  }
+  .ht-text { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+
+  /* SCROLL BTN */
+  .scroll-btn {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 150;
+    background: var(--maroon); color: #fff; border: none; border-radius: 50px;
+    padding: 10px 20px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(92,26,46,0.4); transition: all 0.3s;
+  }
+  .scroll-btn:hover { background: var(--gold); color: var(--ink); transform: scale(1.05); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    section { padding: 80px 1.5rem 60px; }
+    #s0 .inner, .strategy-grid, .examples-row, .cal-compare,
+    .approach-grid, .metrics-grid, .c-panel-inner,
+    .workflow-phases, .activity-phases, .del-grid, .summary-grid,
+    .format-matrix, .three-c-tabs { grid-template-columns: 1fr; }
+    .cycle-wrapper { flex-direction: column; }
+    .history-grid { grid-template-columns: repeat(2, 1fr); }
+    .channel-grid, .tools-grid, .rules-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DM · W7</div>
+  <button onclick="scrollTo(0)" class="active">Cover</button>
+  <button onclick="scrollTo(1)">What is CM</button>
+  <button onclick="scrollTo(2)">Cycle</button>
+  <button onclick="scrollTo(3)">Hub &amp; Spoke</button>
+  <button onclick="scrollTo(4)">Strategy</button>
+  <button onclick="scrollTo(5)">Themes</button>
+  <button onclick="scrollTo(6)">Audit</button>
+  <button onclick="scrollTo(7)">Workflow</button>
+  <button onclick="scrollTo(8)">Formats</button>
+  <button onclick="scrollTo(9)">Calendar</button>
+  <button onclick="scrollTo(10)">Creation</button>
+  <button onclick="scrollTo(11)">Channels</button>
+  <button onclick="scrollTo(12)">Approach</button>
+  <button onclick="scrollTo(13)">Measuring</button>
+  <button onclick="scrollTo(14)">3 Cs</button>
+  <button onclick="scrollTo(15)">UGC</button>
+  <button onclick="scrollTo(16)">Tools</button>
+  <button onclick="scrollTo(17)" style="background:rgba(200,146,42,0.3);color:#fff;">🎯 Activity</button>
+  <button onclick="scrollTo(18)">Summary</button>
+  <div class="progress-bar" id="pb"></div>
+</nav>
+
+<!-- ─── S0: HERO ─── -->
+<section id="s0">
+  <div class="inner reveal">
+    <div>
+      <div class="hero-week">Digital Marketing · Week 4 &nbsp;·&nbsp; Nargiza Islamova</div>
+      <h1>Planning<br>Your <span>Content</span></h1>
+      <p class="hero-sub">A complete framework for creating, distributing, and measuring content that drives real audience engagement.</p>
+    </div>
+    <div class="hero-objectives">
+      <h3>Learning Objectives</h3>
+      <div class="obj-item">
+        <span class="obj-num">01</span>
+        <p>Learn the importance of <strong>content-related research</strong> and how it informs every decision in your plan</p>
+      </div>
+      <div class="obj-item">
+        <span class="obj-num">02</span>
+        <p>Discuss how to <strong>plan and start creating content</strong> using a structured, brand-led approach</p>
+      </div>
+      <div class="obj-item">
+        <span class="obj-num">03</span>
+        <p>Look at the <strong>methods used to distribute content</strong> across channels and measure its impact</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── S1: WHAT IS CONTENT MARKETING ─── -->
+<section id="s1">
+  <div class="inner reveal">
+    <div class="sec-label">Section 01</div>
+    <h2>What is Content<br>Marketing?</h2>
+    <div class="divider"></div>
+    <div class="definition-block">
+      <p>"Content Marketing is a strategic marketing approach focused on creating and distributing valuable, relevant, and consistent content to attract and retain a clearly defined audience—and, ultimately to drive profitable customer action."</p>
+      <p class="attr">— Content Marketing Institute (contentmarketinginstitute.com)</p>
+    </div>
+    <p class="body-text">Content marketing is <strong>all your stories, online and off</strong>. It spans digital formats (blogs, video, podcasts, social posts, infographics, ebooks, webinars) and traditional formats (brochures, press releases, events, annual reports, case studies). The key distinction from advertising: content earns attention rather than buying it.</p>
+    <div style="margin-top: 2rem;">
+      <div class="sec-label" style="margin-bottom:1rem;">A Brief History — Content Marketing is Not New</div>
+      <div class="history-grid">
+        <div class="history-item">
+          <div class="h-year">1895</div>
+          <div class="h-desc">John Deere debuts <em>The Furrow</em> — still published today in 40 countries</div>
+        </div>
+        <div class="history-item">
+          <div class="h-year">1900</div>
+          <div class="h-desc">Michelin Guide launched to help drivers find good routes and restaurants</div>
+        </div>
+        <div class="history-item">
+          <div class="h-year">1930s</div>
+          <div class="h-desc">P&G radio content partnerships — the origin of "soap operas"</div>
+        </div>
+        <div class="history-item">
+          <div class="h-year">2006+</div>
+          <div class="h-desc">Blendtec's "Will it Blend?" videos reach 289+ million views. Red Bull Media launches.</div>
+        </div>
+      </div>
+      <span class="cite">Source: Content Marketing Institute. (2016). History of Content Marketing. contentmarketinginstitute.com/2016/07/history-content-marketing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── S2: CONTENT MARKETING CYCLE ─── -->
+<section id="s2">
+  <div class="inner reveal">
+    <div class="sec-label">Section 02</div>
+    <h2>The Content<br>Marketing Cycle</h2>
+    <div class="divider"></div>
+    <p class="body-text">A content plan provides the structure that decides <strong>what, when, where, why, and how</strong> an activity or initiative will be executed to meet marketing objectives. It relies on the content strategy to guide its deliverables, based on audience, industry, and competitor analysis.</p>
+    <div class="cycle-wrapper">
+      <div class="cycle-visual">
+        <div class="cycle-ring"></div>
+        <div class="cycle-center"><span>Content Marketing Cycle</span></div>
+        <div class="cycle-node c1">Listen &amp; Buyer Personas</div>
+        <div class="cycle-node c2">Decide on Theme &amp; Topics</div>
+        <div class="cycle-node c3">Promote Content</div>
+        <div class="cycle-node c4">Measure &amp; Evaluate</div>
+        <div class="cycle-node c5">Re-purpose</div>
+      </div>
+      <div class="cycle-list">
+        <div class="cycle-step">
+          <div class="cs-num">1</div>
+          <div><div class="cs-title">Listen &amp; Build Buyer Personas</div><div class="cs-body">Understand your audience deeply before you create anything. Who are they? What do they need?</div></div>
+        </div>
+        <div class="cycle-step">
+          <div class="cs-num">2</div>
+          <div><div class="cs-title">Decide on Theme &amp; Topics</div><div class="cs-body">Use brand essence to define content pillars that will guide all creative execution consistently.</div></div>
+        </div>
+        <div class="cycle-step">
+          <div class="cs-num">3</div>
+          <div><div class="cs-title">Create Content</div><div class="cs-body">Produce original, valuable content across the formats that best serve your audience and goals.</div></div>
+        </div>
+        <div class="cycle-step">
+          <div class="cs-num">4</div>
+          <div><div class="cs-title">Promote Content</div><div class="cs-body">Distribute across owned, earned, shared, and paid channels (PESO model).</div></div>
+        </div>
+        <div class="cycle-step">
+          <div class="cs-num">5</div>
+          <div><div class="cs-title">Measure, Evaluate &amp; Re-purpose</div><div class="cs-body">Track KPIs, learn what works, and repurpose high-performing content into new formats.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── S3: HUB & SPOKE MODEL ─── -->
+<section id="s3">
+  <div class="inner reveal">
+    <div class="sec-label">Section 03</div>
+    <h2>Content Strategy:<br>The Hub &amp; Spoke Model</h2>
+    <div class="divider"></div>
+    <p class="body-text">The Hub and Spoke model is a powerful content distribution strategy. Your <strong>hub</strong> is your owned home base — typically your website, blog, or newsletter — where long-form, high-value content lives. The <strong>spokes</strong> are all the social and distribution channels you use to syndicate that content, driving audiences back to your hub.</p>
+
+    <div style="background:var(--maroon);border-radius:16px;padding:2.5rem;margin:2rem 0;position:relative;overflow:hidden;">
+      <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.5rem;">
+        <div style="background:rgba(200,146,42,0.3);border:2px solid var(--gold);border-radius:50%;width:130px;height:130px;display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0;">
+          <div><div style="font-family:'Syne',sans-serif;font-size:0.65rem;font-weight:800;color:var(--gold);letter-spacing:2px;text-transform:uppercase;">THE HUB</div><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-top:0.3rem;">Your Website<br>/ Blog</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;flex:1;justify-content:center;">
+          <span style="background:#E1306C;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">📸 Instagram</span>
+          <span style="background:#010101;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">🎵 TikTok</span>
+          <span style="background:#FF0000;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">▶️ YouTube</span>
+          <span style="background:#0077B5;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">💼 LinkedIn</span>
+          <span style="background:#1DA1F2;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">🐦 Twitter/X</span>
+          <span style="background:#E60023;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">📌 Pinterest</span>
+          <span style="background:#FF4500;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">👾 Reddit</span>
+          <span style="background:#25D366;border-radius:20px;padding:6px 16px;color:#fff;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;">💬 WhatsApp</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.5rem 1rem;font-size:0.75rem;color:rgba(255,255,255,0.8);">← Spokes drive traffic back to the hub</div>
+        <div style="background:rgba(200,146,42,0.25);border:1px solid var(--gold);border-radius:8px;padding:0.5rem 1rem;font-size:0.75rem;color:var(--gold);">Hub = where you own the audience</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;">
+      <div style="background:#fff;border-radius:12px;padding:1.5rem;border:1px solid var(--border);border-left:4px solid var(--maroon);">
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--maroon);margin-bottom:0.5rem;">🏠 The Hub — Own Your Audience</h4>
+        <p style="font-size:0.8rem;color:#555;line-height:1.6;">Your website, blog, or newsletter. You own it entirely — no algorithm controls your reach. This is where your most valuable content lives: long-form articles, guides, case studies, and video series that build authority over time.</p>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:1.5rem;border:1px solid var(--border);border-left:4px solid var(--gold);">
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--maroon);margin-bottom:0.5rem;">📡 The Spokes — Spread &amp; Syndicate</h4>
+        <p style="font-size:0.8rem;color:#555;line-height:1.6;">Social platforms, email, podcasts, and PR channels. These distribute shorter snippets and teasers that draw audiences back to your hub. You <em>rent</em> these audiences — they can disappear with a platform change. </p>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:1.5rem;border:1px solid var(--border);border-left:4px solid #2e5c1a;">
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--maroon);margin-bottom:0.5rem;">🔄 Repurpose Strategically</h4>
+        <p style="font-size:0.8rem;color:#555;line-height:1.6;">One hub article = 10+ pieces of spoke content. Instagram carousel, LinkedIn excerpt, TikTok video summary, email newsletter snippet, Twitter thread. Same core insight — adapted for each channel's format and audience.</p>
+      </div>
+    </div>
+    <span class="cite" style="margin-top:1rem;">Source: Module 4 — Digital Marketing Strategy (Waxman, M., MKMG 6560, Schulich School of Business); eMarketing 7th ed. distribution framework</span>
+  </div>
+</section>
+
+<!-- ─── S4: CONTENT STRATEGY ─── -->
+<section id="s4">
+  <div class="inner reveal">
+    <div class="sec-label">Section 04</div>
+    <h2>Content Strategy:<br>The 12 Questions</h2>
+    <div class="divider"></div>
+    <p class="body-text">Your strategy will guide content planning and development for the marketing channels where your content will live, to deliver against a specific business objective. <strong>Content strategy focuses on application to achieve your objectives.</strong> Before you create a single piece of content, your strategy must answer these questions:</p>
+    <div class="strategy-grid">
+      <div class="sq-card"><div class="sq-q">Who are your users?</div><div class="sq-a">Define your primary and secondary audiences with detailed personas including demographics, behaviors, and content preferences.</div></div>
+      <div class="sq-card"><div class="sq-q">Who are your competitors?</div><div class="sq-a">Analyze competitor content to identify gaps you can fill and opportunities to differentiate your brand voice.</div></div>
+      <div class="sq-card"><div class="sq-q">What do you bring to the table?</div><div class="sq-a">Your unique value proposition, expertise, and brand voice that no competitor can replicate authentically.</div></div>
+      <div class="sq-card"><div class="sq-q">What do you hear from your audiences?</div><div class="sq-a">Social listening, customer feedback, support tickets — all are rich sources of content ideas grounded in real need.</div></div>
+      <div class="sq-card"><div class="sq-q">What content do you already have?</div><div class="sq-a">Before creating new content, audit existing assets. Much can be updated, repurposed, or republished.</div></div>
+      <div class="sq-card"><div class="sq-q">What is the purpose of your content?</div><div class="sq-a">Each piece must serve a role: educate, entertain, inspire, convert, or retain — aligned to a business goal.</div></div>
+      <div class="sq-card"><div class="sq-q">How often should you publish?</div><div class="sq-a">Consistency beats volume. A realistic, sustainable cadence is more effective than sporadic bursts.</div></div>
+      <div class="sq-card"><div class="sq-q">How will you distribute it?</div><div class="sq-a">The right channel is where your audience already is — not necessarily where you prefer to be active.</div></div>
+      <div class="sq-card"><div class="sq-q">Who oversees your content?</div><div class="sq-a">A clearly designated content owner ensures brand consistency, editorial standards, and quality control.</div></div>
+      <div class="sq-card"><div class="sq-q">Who will produce it?</div><div class="sq-a">In-house writers, designers, videographers, or external agencies — each with defined briefs and deadlines.</div></div>
+      <div class="sq-card"><div class="sq-q">Who is responsible for results?</div><div class="sq-a">Accountability must be assigned. Someone owns the KPIs and reports back on content performance regularly.</div></div>
+      <div class="sq-card"><div class="sq-q">What is your destination?</div><div class="sq-a">Where does successful content lead the audience? Landing pages, email sign-ups, purchases, community membership?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── S4: CONTENT THEMES ─── -->
+<section id="s5">
+  <div class="inner reveal">
+    <div class="sec-label">Section 04</div>
+    <h2>Content Themes<br>&amp; Brand Essence</h2>
+    <div class="divider"></div>
+    <p class="body-text">You can focus on key themes or topics to guide your content production rather than trying to write about everything. <strong>Relevance is key in building your brand's community</strong> through content and storytelling. Themes must be underpinned by your brand essence — so every piece of content ties back to the brand.</p>
+    <div class="brand-flow-row">
+      <div class="bf-box"><div class="bf-label">Start with</div><div class="bf-val">Target Audience</div></div>
+      <div class="bf-arrow">→</div>
+      <div class="bf-box active"><div class="bf-label">Filter through</div><div class="bf-val">Brand Essence</div></div>
+      <div class="bf-arrow">→</div>
+      <div class="bf-box"><div class="bf-label">Establish</div><div class="bf-val">Point of View (POV)</div></div>
+      <div class="bf-arrow">→</div>
+      <div class="bf-box"><div class="bf-label">Drive</div><div class="bf-val">Content Execution</div></div>
+    </div>
+    <div class="examples-row">
+      <div class="example-card coke">
+        <div class="ex-brand">Case Study · Coca-Cola</div>
+        <div class="ex-essence">"Happiness"</div>
+        <div class="ex-themes">
+          <div class="ex-theme">🎉 Fun and Enjoyment</div>
+          <div class="ex-theme">✨ Pleasure</div>
+          <div class="ex-theme">🪄 Magic</div>
+        </div>
+        <span class="cite" style="color:rgba(255,255,255,0.5); margin-top:1rem;">Source: Week 4 lecture materials (eMarketing 7th ed.)</span>
+      </div>
+      <div class="example-card energy">
+        <div class="ex-brand">Case Study · Energy Drink Brand</div>
+        <div class="ex-essence">"Energy for people on the go"</div>
+        <div class="ex-themes">
+          <div class="ex-theme">🏂 Extreme Sports</div>
+          <div class="ex-theme">💼 Work Life</div>
+          <div class="ex-theme">🌟 Living the High Life</div>
+        </div>
+        <span class="cite" style="color:rgba(255,255,255,0.5); margin-top:1rem;">Target: Adults who work hard, play harder, and earn enough for luxuries</span>
+      </div>
+    </div>
+
+    <!-- RED BULL CASE STUDY ACTIVITY -->
+    <div style="background:linear-gradient(135deg,#cc0000 0%,#8a0000 100%);border-radius:16px;padding:2rem;margin-top:2rem;color:#fff;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:1.5rem;top:-1rem;font-size:8rem;opacity:0.1;line-height:1;">🐂</div>
+      <div style="font-size:0.65rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#ffcc00;margin-bottom:0.4rem;">🎯 IN-CLASS ACTIVITY — Section 05</div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:0.75rem;">Red Bull Case Study: Apply the Brand Essence Framework</h3>
+      <p style="font-size:0.87rem;color:rgba(255,255,255,0.85);line-height:1.65;max-width:680px;">Red Bull operates as a <strong>full media company</strong> before an energy drink brand. Red Bull Media House produces films, music, magazines, and live events — with the product almost absent from the content. Apply the Brand Essence → Themes → Execution framework we just covered.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.25rem 0;">
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#ffcc00;">13B+</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:0.2rem;line-height:1.4;">Cans sold globally in 2023 <em>(Red Bull GmbH Annual Report, 2023)</em></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#ffcc00;">2007</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:0.2rem;line-height:1.4;">Year Red Bull Media House launched as an independent media company</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#ffcc00;">8M+</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:0.2rem;line-height:1.4;">Live viewers watched Felix Baumgartner's space jump (Red Bull Stratos, 2012)</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.8);margin-bottom:1rem;"><strong style="color:#ffcc00;">Known content examples:</strong> Red Bull Stratos, Red Bull TV, Red Bull Racing YouTube channel, <em>The Red Bulletin</em> magazine, Red Bull Music Academy, Red Bull Cliff Diving World Series. Brand essence: <em style="color:#ffcc00;">"Red Bull gives you wings."</em></p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:0.85rem 1rem;">
+          <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ffcc00;margin-bottom:0.3rem;">TASK 01 · 2 min</div>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.9);line-height:1.5;">Define Red Bull's <strong>target audience</strong> in 2 sentences. What lifestyle do they live? What motivates them?</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:0.85rem 1rem;">
+          <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ffcc00;margin-bottom:0.3rem;">TASK 02 · 3 min</div>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.9);line-height:1.5;">Identify Red Bull's <strong>brand essence</strong> and develop <strong>3 content pillars</strong> that flow from it using the Essence → Theme → POV model.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:0.85rem 1rem;">
+          <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ffcc00;margin-bottom:0.3rem;">TASK 03 · 3 min</div>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.9);line-height:1.5;">For each content pillar, name one <strong>specific content piece</strong> Red Bull has produced OR should produce. Classify it: Entertain / Educate / Inspire / Convince.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:0.85rem 1rem;">
+          <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ffcc00;margin-bottom:0.3rem;">TASK 04 · 2 min</div>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.9);line-height:1.5;">Which <strong>channels &amp; formats</strong> best carry Red Bull content? Why does TikTok work differently than YouTube for the same brand?</p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem;background:rgba(255,204,0,0.15);border:1px solid rgba(255,204,0,0.4);border-radius:8px;padding:1rem 1.25rem;font-size:0.82rem;color:rgba(255,255,255,0.9);line-height:1.6;">
+        <strong style="color:#ffcc00;">🗣️ Discussion:</strong> Red Bull barely shows its product in most content. How does this build brand loyalty? Is this approach right for every brand — or only specific types? What would fail if Nike tried the exact same model?<br><br>
+        <strong style="color:#ffcc00;">🔗 Explore:</strong> <a href="https://www.redbullmediahouse.com" target="_blank" style="color:#ffcc00;">redbullmediahouse.com</a> · <a href="https://www.redbull.com/int-en/tags/content-pool" target="_blank" style="color:#ffcc00;">Red Bull Content Pool</a>
+      </div>
+      <span class="cite" style="color:rgba(255,255,255,0.4);margin-top:1rem;">Sources: Red Bull GmbH Annual Report (2023); redbullmediahouse.com; Forbes, "The Marketing Lesson From Red Bull's Stratos" (2012); eMarketing 7th ed. content themes framework</span>
+    </div>
+    <p class="body-text" style="margin-top:1.5rem;"><strong>How to create themes the right way:</strong> Ask — What is your reason for being? How can you connect that with the interests and needs of your customers? How can you create an emotional connection with them?</p>
+  </div>
+</section>
+
+<!-- ─── S5: AUDIT ─── -->
+<section id="s6">
+  <div class="inner reveal">
+    <div class="sec-label">Section 05</div>
+    <h2>Content Research<br>&amp; Audit</h2>
+    <div class="divider"></div>
+    <p class="body-text">Before creating new content, you need to know what you already have. A <strong>content audit</strong> is a thorough account of all the content your business currently has, where the gaps are, and what needs to be created going forward.</p>
+    <div class="audit-steps">
+      <div class="audit-step">
+        <div class="audit-num-col"><div class="audit-num">1</div></div>
+        <div class="audit-body">
+          <h4>Make an Inventory of Existing Content</h4>
+          <p>List all content — online, mobile, offline, advertising, press releases — in a detailed spreadsheet. For each item, capture:</p>
+          <ul class="checklist" style="margin-top:0.75rem;">
+            <li>Subject matter and format (image, video, infographic, research paper)</li>
+            <li>Channel it lives on (website, blog, brochure)</li>
+            <li>Quality and purpose (educational, promotional, informational)</li>
+            <li>Whether it is current and relevant, or out of date</li>
+            <li>Whether it can be reused (considering rights or exclusivity deals)</li>
+            <li>Web analytics data: views, time on page, inbound links</li>
+          </ul>
+        </div>
+      </div>
+      <div class="audit-step">
+        <div class="audit-num-col"><div class="audit-num">2</div></div>
+        <div class="audit-body">
+          <h4>Identify Gaps and Problems</h4>
+          <p>Ask: Are business goals for each channel being met? Have customer needs been addressed? Is existing content valuable, interesting, and relevant? Can it be improved with multimedia? Is it formatted for the devices customers use? Is the level of information uniform across all touchpoints?</p>
+        </div>
+      </div>
+      <div class="audit-step">
+        <div class="audit-num-col"><div class="audit-num">3</div></div>
+        <div class="audit-body">
+          <h4>Fix the Problems — In Order of Urgency</h4>
+          <ul class="checklist">
+            <li><strong>Priority 1:</strong> Must be fixed immediately</li>
+            <li><strong>Priority 2:</strong> Can be addressed through ongoing content creation</li>
+            <li><strong>Priority 3:</strong> Not urgent — schedule for future sprints</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <span class="cite">Source: Week 4 lecture materials (eMarketing, 7th ed., Red &amp; Yellow Creative School of Business)</span>
+  </div>
+</section>
+
+<!-- ─── S6: WORKFLOW ─── -->
+<section id="s7">
+  <div class="inner reveal">
+    <div class="sec-label">Section 06</div>
+    <h2>Content Marketing<br>Workflow</h2>
+    <div class="divider"></div>
+    <p class="body-text">After the content audit, you need to know exactly what process any piece of content goes through when it's created, and who's involved. Every content team needs <strong>talent</strong> (writers, researchers, designers, outreach specialists), <strong>tools</strong>, and <strong>operations</strong> (strong objectives, measurement, and feedback loops).</p>
+    <div class="workflow-phases">
+      <div class="phase-card">
+        <div class="phase-header"><span class="ph-num">01</span><h4>Planning</h4></div>
+        <div class="phase-body">
+          <p>Consider timelines, content types, objectives, possible destinations, and consultation with subject matter experts. This phase sets the creative brief.</p>
+          <div class="phase-roles"><span class="role-tag">Editor</span><span class="role-tag">Marketing Manager</span><span class="role-tag">SME</span></div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-header"><span class="ph-num">02</span><h4>Creation</h4></div>
+        <div class="phase-body">
+          <p>The content team works on producing the content. Different media has different timelines and production processes — video takes longer than a social post.</p>
+          <div class="phase-roles"><span class="role-tag">Writer</span><span class="role-tag">Designer</span><span class="role-tag">Video Producer</span></div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-header"><span class="ph-num">03</span><h4>Quality Control</h4></div>
+        <div class="phase-body">
+          <p>The finished content should be checked and approved by relevant experts and gatekeepers before it is published. This protects brand reputation.</p>
+          <div class="phase-roles"><span class="role-tag">Editor</span><span class="role-tag">Legal</span><span class="role-tag">Social Media</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="workflow-visual">
+      <h4>Content Workflow by Role</h4>
+      <div class="wf-row"><div class="wf-role">Writer</div><div class="wf-tasks"><span class="wf-task wf-w">Identify Topic</span><span class="wf-task wf-w">Research</span><span class="wf-task wf-w">Outline</span><span class="wf-task wf-w">Draft</span><span class="wf-task wf-w">Revise</span></div></div>
+      <div class="wf-row"><div class="wf-role">Editor</div><div class="wf-tasks"><span class="wf-task wf-e">Approve Topic</span><span class="wf-task wf-e">Review</span><span class="wf-task wf-e">Approve</span><span class="wf-task wf-e">Publish</span></div></div>
+      <div class="wf-row"><div class="wf-role">Designer</div><div class="wf-tasks"><span class="wf-task wf-d">Create Images</span><span class="wf-task wf-d">Post Images</span></div></div>
+      <div class="wf-row"><div class="wf-role">Social Media</div><div class="wf-tasks"><span class="wf-task wf-s">Write Posts</span><span class="wf-task wf-s">Schedule Posts</span></div></div>
+    </div>
+    <span class="cite">Source: Week 4 lecture materials (eMarketing, 7th ed.)</span>
+  </div>
+</section>
+
+<!-- ─── S7: FORMATS ─── -->
+<section id="s8">
+  <div class="inner reveal">
+    <div class="sec-label">Section 07</div>
+    <h2>Matching Formats<br>to Objectives</h2>
+    <div class="divider"></div>
+    <p class="formats-intro">The role of the content marketer is to <strong>select the right medium</strong> based on overall objectives, production capabilities, and the needs of the audience. Different content formats serve different stages of the customer journey — from emotional awareness to rational conviction.</p>
+    <div class="format-matrix">
+      <div class="fm-quadrant fm-q1" data-corner="AWARENESS + EMOTIONAL">
+        <h4>Entertain</h4>
+        <div class="fm-tags">
+          <span class="fm-tag">Viral videos</span>
+          <span class="fm-tag">Quizzes</span>
+          <span class="fm-tag">Competitions</span>
+          <span class="fm-tag">Branded videos</span>
+          <span class="fm-tag">Games</span>
+        </div>
+        <p class="fm-note">Best for top-of-funnel. A humorous video can make potential customers aware of your brand.</p>
+      </div>
+      <div class="fm-quadrant fm-q2" data-corner="PURCHASE + EMOTIONAL">
+        <h4>Inspire</h4>
+        <div class="fm-tags">
+          <span class="fm-tag">Celebrity endorsements</span>
+          <span class="fm-tag">Community forums</span>
+          <span class="fm-tag">Reviews</span>
+          <span class="fm-tag">Widgets</span>
+        </div>
+        <p class="fm-note">Social proof and community-driven content convinces emotionally engaged audiences to act.</p>
+      </div>
+      <div class="fm-quadrant fm-q3" data-corner="AWARENESS + RATIONAL">
+        <h4>Educate</h4>
+        <div class="fm-tags">
+          <span class="fm-tag">Articles</span>
+          <span class="fm-tag">Infographics</span>
+          <span class="fm-tag">Press releases</span>
+          <span class="fm-tag">Guides</span>
+          <span class="fm-tag">Trend reports</span>
+          <span class="fm-tag">eBooks</span>
+        </div>
+        <p class="fm-note">Rational content at the awareness stage builds credibility and thought leadership.</p>
+      </div>
+      <div class="fm-quadrant fm-q4" data-corner="PURCHASE + RATIONAL">
+        <h4>Convince</h4>
+        <div class="fm-tags">
+          <span class="fm-tag">Case studies</span>
+          <span class="fm-tag">Webinars</span>
+          <span class="fm-tag">Data sheets</span>
+          <span class="fm-tag">Interactive demos</span>
+          <span class="fm-tag">Calculations</span>
+          <span class="fm-tag">Checklists</span>
+        </div>
+        <p class="fm-note">How-to guides and case studies are most effective in convincing rational decision-makers.</p>
+      </div>
+    </div>
+    <span class="cite">Source: Week 4 lecture materials (eMarketing, 7th ed.) — Figure 10.5</span>
+  </div>
+</section>
+
+<!-- ─── S8: CALENDAR ─── -->
+<section id="s9">
+  <div class="inner reveal">
+    <div class="sec-label">Section 08</div>
+    <h2>Editorial Calendar<br>&amp; Conversation Plan</h2>
+    <div class="divider"></div>
+    <div class="cal-compare">
+      <div class="cal-card">
+        <div class="cal-head">📋 Editorial Calendar (Content Plan)</div>
+        <div class="cal-body">
+          <p style="font-size:0.85rem; color:#555; margin-bottom:1rem;">A broad, <strong>longer-term outline</strong> of the content the brand plans to publish, based on its content pillars or themes.</p>
+          <ul>
+            <li><span class="cal-bullet">✓</span>Schedule content in advance — ensures everyone agrees on deadlines, format, and theme</li>
+            <li><span class="cal-bullet">✓</span>Identify gaps in your content schedule before they become problems</li>
+            <li><span class="cal-bullet">✓</span>Plan around key company news, conferences, public holidays, and historical dates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-head">💬 Conversation Plan (Content Calendar)</div>
+        <div class="cal-body">
+          <p style="font-size:0.85rem; color:#555; margin-bottom:1rem;">A <strong>shorter-term, zoomed-in view</strong> of one week or month in your editorial calendar — specific details per platform.</p>
+          <ul>
+            <li><span class="cal-bullet">✓</span>Doesn't need to cover every post — allow room for flexibility and real-time content</li>
+            <li><span class="cal-bullet">✓</span>Plan at least a few posts per week for a month</li>
+            <li><span class="cal-bullet">✓</span>Can be a table in Word, Excel, or Google Sheets — includes date, day, platform, copy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUBSPOT FREE TEMPLATE -->
+    <div style="margin-top:1.75rem;background:linear-gradient(135deg,#FF7A59 0%,#F8441C 100%);border-radius:12px;padding:1.25rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:0.2rem;">🎁 Free HubSpot Social Media Content Calendar Template</h4>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.85);">Download the exact template referenced in this course — includes weekly + monthly views across all major platforms, pre-built in Excel/Google Sheets.</p>
+      </div>
+      <a href="https://blog.hubspot.com/blog/tabid/6307/bid/33415/the-social-media-publishing-schedule-every-marketer-needs-template.aspx" target="_blank" style="background:#fff;color:#F8441C;border:none;border-radius:8px;padding:10px 20px;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;transition:all 0.2s;">↗ Download Free Template</a>
+    </div>
+    <div class="cal-demo">
+      <div class="cal-demo-head">
+        <div>Platform</div><div>Monday</div><div>Tuesday</div><div>Wednesday</div><div>Thursday</div><div>Friday</div><div>Sat/Sun</div>
+      </div>
+      <div class="cal-row"><div class="platform">Blog</div><div class="cal-cell filled">SEO article: industry trend</div><div class="cal-cell"></div><div class="cal-cell filled">How-to guide</div><div class="cal-cell"></div><div class="cal-cell filled">Case study publish</div><div class="cal-cell"></div></div>
+      <div class="cal-row"><div class="platform">Instagram</div><div class="cal-cell"></div><div class="cal-cell filled">Brand visual + quote</div><div class="cal-cell"></div><div class="cal-cell filled">Behind the scenes reel</div><div class="cal-cell"></div><div class="cal-cell filled">Weekend lifestyle post</div></div>
+      <div class="cal-row"><div class="platform">LinkedIn</div><div class="cal-cell filled">Thought leadership post</div><div class="cal-cell"></div><div class="cal-cell filled">Article share + commentary</div><div class="cal-cell"></div><div class="cal-cell filled">Industry insight</div><div class="cal-cell"></div></div>
+      <div class="cal-row"><div class="platform">Email</div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell filled">Weekly newsletter send</div><div class="cal-cell"></div><div class="cal-cell"></div></div>
+    </div>
+    <span class="cite">Source: Week 4 materials; Calendar template concept from HubSpot (blog.hubspot.com)</span>
+  </div>
+</section>
+
+<!-- ─── S9: CREATION ─── -->
+<section id="s10">
+  <div class="inner reveal">
+    <div class="sec-label">Section 09</div>
+    <h2>Content Creation:<br>7 Steps</h2>
+    <div class="divider"></div>
+    <p class="body-text">You shouldn't start developing content until you've thoroughly planned it. Once you identify a new topic aligned with your brand and content theme, decide the form you want the content to take — then follow this process:</p>
+    <div class="creation-steps">
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">1</div></div><div class="cr-body"><h4>SEO Research</h4><p>Write quality content over time to ensure your brand ranks high in search engines. Keyword research helps you decide what content to create based on how your audience searches.</p></div></div>
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">2</div></div><div class="cr-body"><h4>Ideation</h4><p>Once you've decided on keywords to target, brainstorm content ideas. Use all your ideas to populate your content calendar with diverse, engaging formats.</p></div></div>
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">3</div></div><div class="cr-body"><h4>Writing / Creating</h4><p>Always write to your customer. Use titles and keywords that appeal to your audience in ways that resonate. <em>Think like a publisher, not a publicist.</em></p></div></div>
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">4</div></div><div class="cr-body"><h4>Editing</h4><p>This process maintains your tone, style, and brand persona. It ensures consistency in how you communicate and what your audience has come to expect from you.</p></div></div>
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">5</div></div><div class="cr-body"><h4>Uploading</h4><p>Share on a common drive or content management system for the team to view or store. Valuable for storage, tracking, and measuring content over time.</p></div></div>
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">6</div></div><div class="cr-body"><h4>Publishing</h4><p>Publish immediately or save for the optimal time. Timing matters — consider platform-specific peak engagement windows and audience behavior data.</p></div></div>
+      <div class="cr-step"><div class="cr-num-wrap"><div class="cr-num">7</div></div><div class="cr-body"><h4>Promoting</h4><p>Think about where your customers are and use those channels. Whether on Facebook, Instagram, TikTok, or YouTube — advocate your content to reach, connect, and engage.</p></div></div>
+    </div>
+    <div style="margin-top:2rem;">
+      <div class="sec-label" style="margin-bottom:1rem;">3 Key Content Creation Mindsets</div>
+      <div class="rules-grid">
+        <div class="rule-card"><p><strong>Brand = Personality</strong>Your brand voice is what makes your content recognizable. Communicate like a human, not in "Franken-speak."</p></div>
+        <div class="rule-card"><p><strong>Treat Content as an Asset</strong>Content has long-term value. A good article can drive traffic for years if optimized properly.</p></div>
+        <div class="rule-card"><p><strong>Think Series, Not One-Off</strong>A content series builds audience habit and expectation. It's more powerful than a single great post.</p></div>
+      </div>
+    </div>
+
+    <!-- USEFUL RESOURCE LINKS -->
+    <div style="margin-top:2rem;">
+      <div class="sec-label" style="margin-bottom:1.25rem;">📚 Useful Resources for Content Creators</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+        <a href="https://contentmarketinginstitute.com" target="_blank" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-decoration:none;display:block;transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+          <div style="height:70px;background:linear-gradient(135deg,#ff6b35,#f7c59f);display:flex;align-items:center;justify-content:center;font-size:2rem;">📊</div>
+          <div style="padding:1rem;"><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);">Content Marketing Institute</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.45;margin-top:0.2rem;">Annual B2C/B2B benchmarks, how-to guides, and research. Essential reading for any content marketer.</div><span style="font-size:0.68rem;color:var(--gold);margin-top:0.4rem;display:block;">contentmarketinginstitute.com →</span></div>
+        </a>
+        <a href="https://blog.hubspot.com/marketing/content-marketing" target="_blank" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-decoration:none;display:block;transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+          <div style="height:70px;background:linear-gradient(135deg,#FF7A59,#F8441C);display:flex;align-items:center;justify-content:center;font-size:2rem;">🧲</div>
+          <div style="padding:1rem;"><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);">HubSpot Marketing Blog</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.45;margin-top:0.2rem;">Comprehensive how-to guides, content templates, and inbound marketing strategies for all skill levels.</div><span style="font-size:0.68rem;color:var(--gold);margin-top:0.4rem;display:block;">blog.hubspot.com/marketing →</span></div>
+        </a>
+        <a href="https://copyblogger.com" target="_blank" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-decoration:none;display:block;transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+          <div style="height:70px;background:linear-gradient(135deg,#2c3e50,#3498db);display:flex;align-items:center;justify-content:center;font-size:2rem;">✍️</div>
+          <div style="padding:1rem;"><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);">Copyblogger</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.45;margin-top:0.2rem;">Master content writing, storytelling, and persuasive copywriting techniques. Great for the writing step.</div><span style="font-size:0.68rem;color:var(--gold);margin-top:0.4rem;display:block;">copyblogger.com →</span></div>
+        </a>
+        <a href="https://www.canva.com/learn/content-marketing/" target="_blank" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-decoration:none;display:block;transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+          <div style="height:70px;background:linear-gradient(135deg,#00c4cc,#7a2ff7);display:flex;align-items:center;justify-content:center;font-size:2rem;">🎨</div>
+          <div style="padding:1rem;"><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);">Canva Design School</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.45;margin-top:0.2rem;">Visual content tutorials, brand kit guides, and social media design templates for every platform.</div><span style="font-size:0.68rem;color:var(--gold);margin-top:0.4rem;display:block;">canva.com/learn →</span></div>
+        </a>
+        <a href="https://www.semrush.com/blog/content-marketing/" target="_blank" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-decoration:none;display:block;transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+          <div style="height:70px;background:linear-gradient(135deg,#ff642d,#ff9a44);display:flex;align-items:center;justify-content:center;font-size:2rem;">🔍</div>
+          <div style="padding:1rem;"><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);">SEMrush Blog</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.45;margin-top:0.2rem;">SEO, keyword research, and content tactics backed by real data — perfect for the SEO Research step.</div><span style="font-size:0.68rem;color:var(--gold);margin-top:0.4rem;display:block;">semrush.com/blog →</span></div>
+        </a>
+        <a href="https://sproutsocial.com/insights/" target="_blank" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-decoration:none;display:block;transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+          <div style="height:70px;background:linear-gradient(135deg,#15c39a,#00a676);display:flex;align-items:center;justify-content:center;font-size:2rem;">🌱</div>
+          <div style="padding:1rem;"><div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);">Sprout Social Insights</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.45;margin-top:0.2rem;">Platform-specific social trends, audience data, and the annual Social Index — required reading for channel planning.</div><span style="font-size:0.68rem;color:var(--gold);margin-top:0.4rem;display:block;">sproutsocial.com/insights →</span></div>
+        </a>
+      </div>
+    </div>
+    <span class="cite">Source: Module 4 lecture materials; Content Rules (Handley &amp; Chapman, 2012); contentrulesbook.com</span>
+  </div>
+</section>
+
+<!-- ─── S10: CHANNELS ─── -->
+<section id="s11">
+  <div class="inner reveal">
+    <div class="sec-label">Section 10</div>
+    <h2>Channel Planning</h2>
+    <div class="divider"></div>
+    <p class="body-text">A channel is the place where your content will be published. Social media is one of the most important channels — most consumers expect brands to be active on around <strong>three social media platforms</strong>. Each platform appeals to a different audience and supports different content formats.</p>
+    <div class="channel-grid">
+      <div class="channel-card" style="text-align:left;">
+        <div style="height:56px;background:linear-gradient(135deg,#1877F2,#0a50ab);border-radius:8px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;margin-bottom:1rem;">
+          <span style="font-size:1.6rem;">📘</span><span style="font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:#fff;">Facebook</span>
+        </div>
+        <div class="ch-freq" style="margin-bottom:0.4rem;font-weight:600;">~2 posts daily · 2.9B+ users</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.5;">Best formats: videos, link posts, events. Aging but still #1 reach for 25–55. Groups build community.</div>
+        <div style="margin-top:0.6rem;background:#F0F2F5;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.7rem;color:#444;font-style:italic;">📷 Example: Nike sharing a runner's story video + link to product page</div>
+      </div>
+      <div class="channel-card" style="text-align:left;">
+        <div style="height:56px;background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);border-radius:8px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;margin-bottom:1rem;">
+          <span style="font-size:1.6rem;">📸</span><span style="font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:#fff;">Instagram</span>
+        </div>
+        <div class="ch-freq" style="margin-bottom:0.4rem;font-weight:600;">~1 post daily · Visual-first</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.5;">Reels dominate reach. Carousels drive saves. Stories build daily engagement. 18–34 core audience.</div>
+        <div style="margin-top:0.6rem;background:#FDF0F8;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.7rem;color:#444;font-style:italic;">🎥 Example: Glossier's "Get Ready With Me" Reels featuring UGC + product tag</div>
+      </div>
+      <div class="channel-card" style="text-align:left;">
+        <div style="height:56px;background:linear-gradient(135deg,#010101,#333);border-radius:8px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;margin-bottom:1rem;">
+          <span style="font-size:1.6rem;">🎵</span><span style="font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:#fff;">TikTok</span>
+        </div>
+        <div class="ch-freq" style="margin-bottom:0.4rem;font-weight:600;">1–3 posts daily · Gen Z dominant</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.5;">Algorithm rewards authenticity over production quality. Trends, sounds, and creators drive viral reach across all ages.</div>
+        <div style="margin-top:0.6rem;background:#F0FFF0;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.7rem;color:#444;font-style:italic;">🎬 Example: Duolingo's unhinged mascot POV videos — 6.6M followers, zero ad spend</div>
+      </div>
+      <div class="channel-card" style="text-align:left;">
+        <div style="height:56px;background:linear-gradient(135deg,#0077B5,#004e8a);border-radius:8px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;margin-bottom:1rem;">
+          <span style="font-size:1.6rem;">💼</span><span style="font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:#fff;">LinkedIn</span>
+        </div>
+        <div class="ch-freq" style="margin-bottom:0.4rem;font-weight:600;">~1 post daily · B2B leader</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.5;">Thought leadership, personal stories, and data-driven insights perform best. 850M+ professionals globally.</div>
+        <div style="margin-top:0.6rem;background:#F0F4FF;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.7rem;color:#444;font-style:italic;">💡 Example: HubSpot's CEO posting a "lessons from 10 years of content marketing" carousel</div>
+      </div>
+      <div class="channel-card" style="text-align:left;">
+        <div style="height:56px;background:linear-gradient(135deg,#E60023,#a30019);border-radius:8px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;margin-bottom:1rem;">
+          <span style="font-size:1.6rem;">📌</span><span style="font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:#fff;">Pinterest</span>
+        </div>
+        <div class="ch-freq" style="margin-bottom:0.4rem;font-weight:600;">~5 posts daily · High purchase intent</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.5;">Discovery platform. Users are in planning/buying mode. Strong for lifestyle, food, fashion, home, and DIY content.</div>
+        <div style="margin-top:0.6rem;background:#FFF5F5;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.7rem;color:#444;font-style:italic;">🏠 Example: IKEA pinning room inspiration boards linked back to product pages</div>
+      </div>
+      <div class="channel-card" style="text-align:left;">
+        <div style="height:56px;background:linear-gradient(135deg,#FF0000,#aa0000);border-radius:8px;display:flex;align-items:center;padding:0 1rem;gap:0.75rem;margin-bottom:1rem;">
+          <span style="font-size:1.6rem;">▶️</span><span style="font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:#fff;">YouTube</span>
+        </div>
+        <div class="ch-freq" style="margin-bottom:0.4rem;font-weight:600;">1–3x/week · 2nd largest search engine</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.5;">Long-form video builds trust. Shorts for discovery. SEO value is immense — videos rank in Google search results.</div>
+        <div style="margin-top:0.6rem;background:#FFF8F0;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.7rem;color:#444;font-style:italic;">🎯 Example: Red Bull's 30-min event documentaries that get millions of organic views</div>
+      </div>
+    </div>
+    <div class="audience-note">
+      <strong>Know Your Audience:</strong> Gen Z (Zoomers) are extremely online and use social media to <em>discover new brands</em>. Meanwhile, <strong>73% of Baby Boomers</strong> use social media primarily to stay connected with family and friends — not to discover products. Tailor your platform strategy and content tone accordingly. Different age groups prefer different networks, but Facebook remains popular across all generations.
+      <span class="cite" style="color:rgba(255,255,255,0.5); margin-top:0.5rem;">Source: Sprout Social (n.d.) as cited in Week 4 lecture materials; Statista (2022) — Figure 10.9 &amp; 10.10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── S11: APPROACH ─── -->
+<section id="s12">
+  <div class="inner reveal">
+    <div class="sec-label">Section 11</div>
+    <h2>Content Approach:<br>Stock, Flow &amp; Campaigns</h2>
+    <div class="divider"></div>
+    <p class="body-text">In digital marketing, the most effective strategy combines <strong>always-on content</strong> punctuated by <strong>strong, customer-focused campaigns</strong>. Understanding the difference between content types helps you allocate resources and plan your calendar more effectively.</p>
+    <div class="approach-grid">
+      <div class="app-card">
+        <div class="app-type">Permanent</div>
+        <h4>Stock Content</h4>
+        <p>Your brand's permanent, timeless, and often expensive content. This might include an 'About us' video, a prospectus, or a brand brochure. This content populates websites and offline marketing materials and remains relevant for years.</p>
+        <div class="app-example">Examples: Brand video, product explainer, company overview, flagship guide</div>
+      </div>
+      <div class="app-card">
+        <div class="app-type">Ongoing</div>
+        <h4>Flow Content</h4>
+        <p>The fun, quick, and disposable content your brand creates day-to-day. Social media posts, blog articles, email newsletters — usually short text posts, photos, and low-production-level videos that respond to current events and trends.</p>
+        <div class="app-example">Examples: Daily Instagram posts, weekly blog articles, email newsletters</div>
+      </div>
+      <div class="app-card">
+        <div class="app-type">Time-Bound</div>
+        <h4>Flighted Campaign</h4>
+        <p>A specific, once-off marketing push to promote a specific product, special, or seasonal deal. Someone who sells flowers will have a Valentine's Day-themed campaign in early February — it runs, then ends.</p>
+        <div class="app-example">Examples: Black Friday campaign, product launch, seasonal promotion</div>
+      </div>
+      <div class="app-card">
+        <div class="app-type">Continuous</div>
+        <h4>Always-On Content</h4>
+        <p>The general, regular content the brand posts online consistently — social media, blogging, and email newsletters. This builds audience habit and brand recall over time, independent of any specific campaign.</p>
+        <div class="app-example">Examples: Monthly newsletter, weekly LinkedIn posts, blog publishing schedule</div>
+      </div>
+    </div>
+    <span class="cite">Source: Week 4 lecture materials (eMarketing, 7th ed., Red &amp; Yellow Creative School of Business)</span>
+  </div>
+</section>
+
+<!-- ─── S12: MEASURING ─── -->
+<section id="s13">
+  <div class="inner reveal">
+    <div class="sec-label">Section 12</div>
+    <h2>Measuring Your<br>Content</h2>
+    <div class="divider"></div>
+    <p class="body-text">Measuring content performance against your goals helps you decide what works and what needs to change. <strong>KPIs measure progress toward specific goals; metrics relate to the performance of your content.</strong> The question KPIs answer: "What data do we need to look at to see if goals are being completed?"</p>
+    <div class="metrics-grid">
+      <div class="metric-cat">
+        <div class="mc-head ub"><span class="mc-icon">👁️</span><h4>1. User Behavior</h4></div>
+        <div class="mc-body">
+          <div class="mc-item"><div class="mc-name">Pageviews</div><div class="mc-desc">Total times a page was visited — shows which topics attract most attention</div></div>
+          <div class="mc-item"><div class="mc-name">Average Time on Page</div><div class="mc-desc">Relative interest in content and willingness to read</div></div>
+          <div class="mc-item"><div class="mc-name">Bounce Rate</div><div class="mc-desc">% of sessions where users visited only one page</div></div>
+          <div class="mc-item"><div class="mc-name">Traffic Sources</div><div class="mc-desc">Where your audience is coming from — finds ideal distribution channels</div></div>
+          <div class="mc-item"><div class="mc-name">New vs Returning Users</div><div class="mc-desc">Proves ability to retain existing and attract new audience</div></div>
+        </div>
+      </div>
+      <div class="metric-cat">
+        <div class="mc-head en"><span class="mc-icon">💬</span><h4>2. Engagement</h4></div>
+        <div class="mc-body">
+          <div class="mc-item"><div class="mc-name">Upvotes / Likes / Shares</div><div class="mc-desc">Indicates if content is interesting enough to inspire praise or sharing</div></div>
+          <div class="mc-item"><div class="mc-name">Comments</div><div class="mc-desc">Shows whether content motivates readers to express their opinion</div></div>
+          <div class="mc-item"><div class="mc-name">Mentions</div><div class="mc-desc">Quotes and referrals from various sources — gauges online reputation</div></div>
+          <div class="mc-item"><div class="mc-name">Re-publications</div><div class="mc-desc">Content value for other media — partial or full copying</div></div>
+          <div class="mc-item"><div class="mc-name">Incoming Requests</div><div class="mc-desc">Interview invitations, knowledge-sharing requests — partnership indicators</div></div>
+        </div>
+      </div>
+      <div class="metric-cat">
+        <div class="mc-head seo"><span class="mc-icon">🔍</span><h4>3. SEO Outcome</h4></div>
+        <div class="mc-body">
+          <div class="mc-item"><div class="mc-name">Organic Traffic</div><div class="mc-desc">People who found your site through search — SEO potential indicator</div></div>
+          <div class="mc-item"><div class="mc-name">Keyword Rankings</div><div class="mc-desc">Current position on SERPs for target keywords</div></div>
+          <div class="mc-item"><div class="mc-name">Backlinks</div><div class="mc-desc">Resonance and authority of content — makes others link to you</div></div>
+          <div class="mc-item"><div class="mc-name">Dwell Time</div><div class="mc-desc">Average time before returning to search — evaluates relevance</div></div>
+        </div>
+      </div>
+      <div class="metric-cat">
+        <div class="mc-head rev"><span class="mc-icon">💰</span><h4>4. Company Revenue</h4></div>
+        <div class="mc-body">
+          <div class="mc-item"><div class="mc-name">Conversions</div><div class="mc-desc">Visitors who took a desired action: click, registration, download, purchase</div></div>
+          <div class="mc-item"><div class="mc-name">New Leads Generated</div><div class="mc-desc">Potential clients who shared personal details thanks to your content</div></div>
+          <div class="mc-item"><div class="mc-name">Cost per Acquisition</div><div class="mc-desc">Cost paid to acquire one paying customer from a specific campaign</div></div>
+          <div class="mc-item"><div class="mc-name">Content Marketing ROI</div><div class="mc-desc">Revenue gained vs. spent on content production and distribution</div></div>
+        </div>
+      </div>
+    </div>
+    <span class="cite">Source: Week 4 lecture materials (eMarketing, 7th ed.) — Essential Content Metrics framework</span>
+  </div>
+</section>
+
+<!-- ─── S13: THREE Cs ─── -->
+<section id="s14">
+  <div class="inner reveal">
+    <div class="sec-label">Section 13</div>
+    <h2>Three Cs for<br>Developing Content</h2>
+    <div class="divider"></div>
+    <p class="body-text">There are three ways to approach content development. A sophisticated content strategy typically combines all three — the right mix depends on your resources, goals, and audience.</p>
+    <div class="three-c-tabs" id="cTabs">
+      <div class="c-tab active" onclick="showC(0, this)"><span class="ct-letter">C1</span><div class="ct-name">Create</div></div>
+      <div class="c-tab" onclick="showC(1, this)"><span class="ct-letter">C2</span><div class="ct-name">Co-create</div></div>
+      <div class="c-tab" onclick="showC(2, this)"><span class="ct-letter">C3</span><div class="ct-name">Curate</div></div>
+    </div>
+    <div class="c-content">
+      <div class="c-panel active" id="cp0">
+        <div class="c-panel-inner">
+          <div>
+            <div class="cp-def">"Think like a publisher, not a publicist."</div>
+            <p class="cp-body">Creating original content means producing it entirely in-house or commissioning it. It requires investment in talent, tools, and time — but gives you full control over brand voice, messaging, and quality.</p>
+            <ul class="cp-points">
+              <li>Develop a unique brand voice and personality</li>
+              <li>Write to your customer — use their language</li>
+              <li>Show, don't tell — demonstrate brand values</li>
+              <li>Think in series, not one-off pieces</li>
+              <li>Always include a call to action</li>
+              <li>Make content discoverable (SEO)</li>
+            </ul>
+            <div style="margin-top:1rem;background:linear-gradient(135deg,#FF6B9D15,#A855F715);border:1px solid #A855F740;border-radius:8px;padding:0.85rem 1rem;">
+              <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#FF6B9D,#A855F7,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.35rem;">GEN Z EXAMPLE</div>
+              <p style="font-size:0.78rem;color:#444;line-height:1.5;"><strong>Loewe's "Curiosity" Microsite</strong> — the luxury brand publishes long-form original essays, art photography, and creative writing with no product promotion. Pure brand-built content that signals cultural intelligence to a Gen Z audience that values authenticity over ads.</p>
+            </div>
+            <span class="cite">Source: Content Rules (Handley &amp; Chapman, 2012); 12-Point Checklist: contentrulesbook.com</span>
+          </div>
+          <div class="cp-visual">
+            <h4>Key Mindsets</h4>
+            <div class="cp-item"><p><strong style="color:var(--gold);">Treat content as an asset</strong> — it has long-term value beyond its publish date</p></div>
+            <div class="cp-item"><p><strong style="color:var(--gold);">Brand = personality</strong> — your voice is more recognizable than your logo</p></div>
+            <div class="cp-item"><p><strong style="color:var(--gold);">Reimagine, don't recycle</strong> — repurpose content intelligently across formats</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="c-panel" id="cp1">
+        <div class="c-panel-inner">
+          <div>
+            <div class="cp-def">"Rather than creating your own content, you can invite your audience to do it for you." — Handley &amp; Chapman, Content Rules</div>
+            <p class="cp-body">Co-creation and User-Generated Content (UGC) is a business strategy focusing on customer experience and interactive relationships. It allows and encourages more active involvement from the customer to create a value-rich experience.</p>
+            <ul class="cp-points">
+              <li>Innovation and new ideas from users</li>
+              <li>Marketing and communication campaigns</li>
+              <li>Product reviews and testimonials</li>
+              <li>Contests and brand challenges</li>
+              <li>Partnerships and influencer collaborations</li>
+            </ul>
+            <p class="cp-body" style="margin-top:1rem;"><strong>From Storytelling → Storymaking:</strong> The future is where the brand facilitates the stories people create with each other. Storymaking is participatory, fan-inspired, decentralized, and authentic. (David Berkowitz, AdAge)</p>
+
+            <div style="margin-top:1rem;background:linear-gradient(135deg,#FF6B9D15,#A855F715);border:1px solid #A855F740;border-radius:8px;padding:0.85rem 1rem;">
+              <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#FF6B9D,#A855F7,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.35rem;">GEN Z EXAMPLE</div>
+              <p style="font-size:0.78rem;color:#444;line-height:1.5;"><strong>Duolingo's #DuolingoChallenge</strong> on TikTok — the brand encouraged users to create videos studying with the Duo owl mascot. Fan-created memes and participation outperformed any of the brand's own posts, reaching hundreds of millions with near-zero production cost. UGC strategy at its peak.</p>
+            </div>
+            <span class="cite">Source: Module 4; BusinessDictionary.com; Berkowitz (2015). AdAge.</span>
+          </div>
+          <div class="cp-visual">
+            <h4>Case Study: Queen's UGC Campaign</h4>
+            <div class="cp-item"><p><strong style="color:var(--gold);">"You Are the Champions"</strong><br>Queen + YouTube + Mustache Agency</p></div>
+            <div class="cp-item"><p>Goal: Celebrate Bohemian Rhapsody reaching <strong style="color:var(--gold);">1 billion YouTube views</strong></p></div>
+            <div class="cp-item"><p>Result: <strong style="color:var(--gold);">10,000 fan submissions</strong> from 120 countries — 1.7M+ views on Bohemian Rhapsody video alone</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="c-panel" id="cp2">
+        <div class="c-panel-inner">
+          <div>
+            <div class="cp-def">"Content curation is the act of continually identifying, selecting and sharing the best and most relevant online content on a specific subject to match the needs of a specific audience." — Handley &amp; Chapman (2012)</div>
+            <p class="cp-body">Curation involves finding, filtering, and sharing third-party content with added context. Done well, it establishes thought leadership, builds SEO through linkbacks, and helps brands ramp up digital publishing quickly without creating everything from scratch.</p>
+            <ul class="cp-points">
+              <li>Always add your own context and commentary</li>
+              <li>Consistency is key — curate regularly, not sporadically</li>
+              <li>Requires a human touch, even with automated tools</li>
+              <li>Always give proper credit to original sources</li>
+              <li>Integrate curated content into your overall strategy</li>
+            </ul>
+
+            <div style="margin-top:1rem;background:linear-gradient(135deg,#FF6B9D15,#A855F715);border:1px solid #A855F740;border-radius:8px;padding:0.85rem 1rem;">
+              <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#FF6B9D,#A855F7,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.35rem;">GEN Z EXAMPLE</div>
+              <p style="font-size:0.78rem;color:#444;line-height:1.5;"><strong>BeReal's brand partnerships</strong> — brands like e.l.f. Beauty and Chipotle curate and reshare authentic, unfiltered customer BeReal moments on their own Stories, adding captions with their brand POV. This turns raw UGC into curated content without losing the realness Gen Z demands.</p>
+            </div>
+            <span class="cite">Source: Content Rules (Handley &amp; Chapman, 2012)</span>
+          </div>
+          <div class="cp-visual">
+            <h4>Curation Tools</h4>
+            <div class="cp-item"><p><strong style="color:var(--gold);">Feed Readers:</strong> Feedly — aggregate RSS feeds from industry publications</p></div>
+            <div class="cp-item"><p><strong style="color:var(--gold);">Curation Apps:</strong> Flipboard, Paper.li — create magazine-style collections</p></div>
+            <div class="cp-item"><p><strong style="color:var(--gold);">Social Bookmarks:</strong> Diigo, Pocket, Wakelet — save and organize articles</p></div>
+            <div class="cp-item"><p><strong style="color:var(--gold);">3-Step Process:</strong> Find → Filter → Share (always with context)</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── S15: UGC ─── -->
+<section id="s15">
+  <div class="inner reveal">
+    <div class="sec-label">Section 15</div>
+    <h2>User-Generated<br>Content (UGC)</h2>
+    <div class="divider"></div>
+
+    <div style="background:linear-gradient(135deg,var(--maroon) 0%,#3a0f1c 100%);border-radius:16px;padding:2.5rem;color:#fff;margin-bottom:2rem;">
+      <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:1.25rem;line-height:1.6;border-left:3px solid var(--gold);padding-left:1.25rem;margin-bottom:1rem;color:rgba(255,255,255,0.9);">"Rather than creating your own content, you can invite your audience to do it for you."</div>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.7);">— Handley &amp; Chapman, <em>Content Rules</em> (2012); referenced in Module 4 (Waxman, M., MKMG 6560)</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem;">
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold);">79%</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:0.2rem;line-height:1.4;">of consumers say UGC highly impacts their purchasing decision <em>(Stackla, 2021)</em></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold);">6.9x</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:0.2rem;line-height:1.4;">higher engagement rate for UGC vs brand-created content on social media <em>(Nosto, 2022)</em></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold);">90%</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:0.2rem;line-height:1.4;">of Gen Z consumers trust UGC more than influencer content <em>(TINT, 2022)</em></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="body-text">UGC is any content created by real users — customers, fans, or employees — rather than by the brand itself. It includes reviews, social media posts, photos, videos, testimonials, and blog posts that feature your brand. UGC is the modern word-of-mouth — and it's one of the most trusted content formats in existence.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;">
+      <!-- Case Study 1: Queen -->
+      <div style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="background:#1a0030;padding:1.25rem;">
+          <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.3rem;">LECTURE CASE STUDY (Waxman, Module 4)</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#fff;">Queen: "You Are the Champions"</div>
+        </div>
+        <div style="padding:1.25rem;">
+          <p style="font-size:0.8rem;color:#555;line-height:1.6;">To celebrate <em>Bohemian Rhapsody</em> reaching <strong>1 billion YouTube views</strong>, Queen partnered with YouTube and Mustache Agency to invite fans worldwide to submit videos of themselves performing the song.</p>
+          <div style="margin-top:0.75rem;background:var(--bg);border-radius:8px;padding:0.75rem 1rem;">
+            <div style="font-size:0.68rem;font-weight:700;color:var(--maroon);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem;">Result</div>
+            <p style="font-size:0.78rem;color:var(--ink);">10,000 fan submissions · 120 countries · 1.7M+ views on the final video. Fan-created content carried the entire campaign.</p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=04854XqcfBY" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.75rem;font-size:0.72rem;color:var(--gold);text-decoration:none;font-weight:600;">▶ Watch the campaign on YouTube →</a>
+          <span class="cite">Source: Module 4 — Waxman, M. (MKMG 6560, Schulich); Mustache Agency case study (2019)</span>
+        </div>
+      </div>
+
+      <!-- Case Study 2: Duolingo TikTok UGC -->
+      <div style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="background:#58cc02;padding:1.25rem;">
+          <div style="font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:0.3rem;">GEN Z DIGITAL EXAMPLE</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#fff;">Duolingo: TikTok UGC Strategy</div>
+        </div>
+        <div style="padding:1.25rem;">
+          <p style="font-size:0.8rem;color:#555;line-height:1.6;">Duolingo built one of the most viral brand TikTok presences not through ads, but by encouraging fans to create memes about the Duo owl mascot — then <strong>actively engaging with fan content</strong> in the comments, duets, and stitches.</p>
+          <div style="margin-top:0.75rem;background:var(--bg);border-radius:8px;padding:0.75rem 1rem;">
+            <div style="font-size:0.68rem;font-weight:700;color:var(--maroon);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem;">Result</div>
+            <p style="font-size:0.78rem;color:var(--ink);">6.6M+ TikTok followers · Thousands of organic user-created "Duo is threatening me to study" memes · App store ranking improved by 40% during peak UGC periods.</p>
+          </div>
+          <a href="https://www.tiktok.com/@duolingo" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.75rem;font-size:0.72rem;color:var(--gold);text-decoration:none;font-weight:600;">📱 View Duolingo's TikTok →</a>
+          <span class="cite">Source: TikTok (@duolingo); Marketing Week (2022); TINT State of UGC Report (2022)</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;background:#fff;border-radius:12px;padding:1.5rem;border:1px solid var(--border);">
+      <h4 style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--maroon);margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;">Why UGC Works: Key Principles</h4>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;">
+        <div style="text-align:center;padding:0.75rem;"><div style="font-size:1.5rem;margin-bottom:0.4rem;">🤝</div><div style="font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;color:var(--maroon);margin-bottom:0.3rem;">Authenticity</div><p style="font-size:0.72rem;color:#666;line-height:1.4;">Real people are more trusted than brands. UGC signals "people like me use this."</p></div>
+        <div style="text-align:center;padding:0.75rem;"><div style="font-size:1.5rem;margin-bottom:0.4rem;">💰</div><div style="font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;color:var(--maroon);margin-bottom:0.3rem;">Cost Effective</div><p style="font-size:0.72rem;color:#666;line-height:1.4;">Users create content for free — often better than expensive brand productions.</p></div>
+        <div style="text-align:center;padding:0.75rem;"><div style="font-size:1.5rem;margin-bottom:0.4rem;">🔁</div><div style="font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;color:var(--maroon);margin-bottom:0.3rem;">Community</div><p style="font-size:0.72rem;color:#666;line-height:1.4;">Encourages belonging. When brands feature fans, others want to participate too.</p></div>
+        <div style="text-align:center;padding:0.75rem;"><div style="font-size:1.5rem;margin-bottom:0.4rem;">📈</div><div style="font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;color:var(--maroon);margin-bottom:0.3rem;">Algorithm Boost</div><p style="font-size:0.72rem;color:#666;line-height:1.4;">UGC campaigns create massive content volume that feeds platform algorithms.</p></div>
+      </div>
+    </div>
+    <span class="cite">Sources: Handley &amp; Chapman, Content Rules (2012); Module 4 (Waxman, M.); Stackla Consumer Content Report (2021); TINT State of UGC (2022); Mustache Agency (2019)</span>
+  </div>
+</section>
+
+<!-- ─── S16: TOOLS ─── -->
+<section id="s16">
+  <div class="inner reveal">
+    <div class="sec-label">Section 16</div>
+    <h2>Content Marketing<br>Tools</h2>
+    <div class="divider"></div>
+    <p class="body-text">Content planning requires examining multiple aspects of where your content will be placed, what will go into it, and how often it will be created. You need writers, researchers, designers, and outreach specialists — plus the right tools to help your team manage, collaborate, and measure effectively.</p>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-cat">Content Creation</div><div class="tool-name">WordPress / Shopify</div><div class="tool-desc">CMS platforms for publishing blogs, landing pages, and long-form content at scale with SEO optimization built in.</div></div>
+      <div class="tool-card"><div class="tool-cat">Digital Asset Management</div><div class="tool-name">Google Drive / Dropbox</div><div class="tool-desc">Centralized file storage and team collaboration for organizing content assets, drafts, and brand materials.</div></div>
+      <div class="tool-card"><div class="tool-cat">Social Media Distribution</div><div class="tool-name">Hootsuite / Sprout Social</div><div class="tool-desc">Schedule, publish, monitor, and analyze content across multiple social platforms from a single dashboard.</div></div>
+      <div class="tool-card"><div class="tool-cat">Project Management</div><div class="tool-name">Asana / Trello / Slack</div><div class="tool-desc">Manage content workflows, team tasks, editorial calendars, and cross-functional communication in one place.</div></div>
+      <div class="tool-card"><div class="tool-cat">AdTech / MarTech</div><div class="tool-name">HubSpot / Marketo</div><div class="tool-desc">All-in-one content management, marketing automation, lead nurturing, and CRM platforms for marketers.</div></div>
+      <div class="tool-card"><div class="tool-cat">Data &amp; Analytics</div><div class="tool-name">Google Analytics</div><div class="tool-desc">Tracks website traffic, audience behavior, content performance, conversions, and traffic sources in real time.</div></div>
+      <div class="tool-card"><div class="tool-cat">SEO &amp; Research</div><div class="tool-name">SEMrush / Ahrefs</div><div class="tool-desc">Keyword research, competitor content analysis, backlink tracking, and SEO auditing for organic growth.</div></div>
+      <div class="tool-card"><div class="tool-cat">Design &amp; Visuals</div><div class="tool-name">Canva / Adobe Express</div><div class="tool-desc">Create branded graphics, social media visuals, presentations, and infographics without specialist design skills.</div></div>
+      <div class="tool-card"><div class="tool-cat">Content Curation</div><div class="tool-name">Feedly / Flipboard</div><div class="tool-desc">Aggregate and curate industry content from RSS feeds and publications — find, filter, and share with context.</div></div>
+    </div>
+    <span class="cite">Source: Module 4 lecture materials (Waxman, M., Digital Marketing Strategy, MKMG 6560)</span>
+  </div>
+</section>
+
+<!-- ─── S17: ACTIVITY ─── -->
+<section id="s17">
+  <div class="inner reveal">
+    <div class="activity-header">
+      <div>
+        <div class="activity-intro-badge">🎯 In-Class Activity</div>
+        <h2>Content Plan <span>Sprint</span></h2>
+        <p style="color:var(--muted); font-size:0.95rem; margin-top:0.75rem; max-width:500px;">Apply the full content planning framework to a real brand in 20 minutes. Work in groups of 3–4.</p>
+      </div>
+      <div class="activity-timer">
+        <div class="timer-label">Class Timer</div>
+        <div class="timer-display" id="timerDisplay">20:00</div>
+        <div class="timer-sub">Tap to pause</div>
+        <div class="timer-btn">
+          <button onclick="startTimer()">▶ Start</button>
+          <button onclick="resetTimer()">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-picker">
+      <h5>Step 0 · Pick Your Brand (or choose your own)</h5>
+      <div class="bp-tags" id="brandPicker">
+        <span class="bp-tag" onclick="selectBrand(this)">Nike</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Spotify</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Airbnb</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Lego</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Duolingo</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Red Bull</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Patagonia</span>
+        <span class="bp-tag" onclick="selectBrand(this)">Apple</span>
+      </div>
+    </div>
+
+    <div class="activity-phases" style="margin-top: 1.5rem;">
+      <div class="ap-card">
+        <div class="ap-time">⏱ 0–4 min</div>
+        <div class="ap-title">Phase 1<br>Brand Foundation</div>
+        <ul class="ap-task">
+          <li>Name your brand's <strong>target audience</strong> (be specific)</li>
+          <li>Define its <strong>brand essence</strong> in 2–3 words</li>
+          <li>Identify 2–3 competitors and one content gap you spot</li>
+        </ul>
+      </div>
+      <div class="ap-card">
+        <div class="ap-time">⏱ 4–9 min</div>
+        <div class="ap-title">Phase 2<br>Content Themes</div>
+        <ul class="ap-task">
+          <li>Develop <strong>3 content pillars</strong> rooted in the brand essence</li>
+          <li>For each pillar, name one content topic idea</li>
+          <li>Identify which of the <strong>4 quadrants</strong> (Entertain/Inspire/Educate/Convince) each idea belongs in</li>
+        </ul>
+      </div>
+      <div class="ap-card">
+        <div class="ap-time">⏱ 9–16 min</div>
+        <div class="ap-title">Phase 3<br>Mini Content Calendar</div>
+        <ul class="ap-task">
+          <li>Choose <strong>2 channels</strong> appropriate for your audience</li>
+          <li>Plan <strong>5 content pieces</strong> for one week</li>
+          <li>Specify: format, platform, day, and brief copy direction</li>
+          <li>Include at least one <strong>stock</strong> and one <strong>flow</strong> piece</li>
+        </ul>
+      </div>
+      <div class="ap-card">
+        <div class="ap-time">⏱ 16–20 min</div>
+        <div class="ap-title">Phase 4<br>Present &amp; Defend</div>
+        <ul class="ap-task">
+          <li>Each group shares their <strong>brand essence + 3 themes</strong></li>
+          <li>Show one specific content piece and explain <em>why</em> this format</li>
+          <li>Name <strong>one KPI</strong> you'd use to measure success</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="deliverable-box">
+      <h3>📋 What You Should Have After This Activity</h3>
+      <div class="del-grid">
+        <div class="del-item">
+          <h5>Brand Strategy</h5>
+          <p>A clearly defined target audience, brand essence in 3 words or fewer, and at least one identified content gap vs. competitors.</p>
+        </div>
+        <div class="del-item">
+          <h5>3 Content Themes</h5>
+          <p>Brand-essence-rooted pillars, each with at least one topic idea and a format identified on the Awareness→Purchase × Emotional→Rational matrix.</p>
+        </div>
+        <div class="del-item">
+          <h5>A 5-Post Week Plan</h5>
+          <p>Platform, format, day, and direction for 5 pieces. Includes both stock and flow content. Plus: one KPI that tells you if it's working.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── S16: SUMMARY ─── -->
+<section id="s18">
+  <div class="inner reveal">
+    <div class="sec-label">Section 18</div>
+    <h2>Summary</h2>
+    <div class="divider"></div>
+    <div class="summary-grid">
+      <div class="sum-card"><span class="sum-icon">🗺️</span><h4>Plan Before You Create</h4><p>A content plan answers what, when, where, why, and how — before you write a single word. Strategy guides everything.</p></div>
+      <div class="sum-card"><span class="sum-icon">🧭</span><h4>Brand Essence = Direction</h4><p>All content themes must be rooted in your brand essence. Every piece of content should tie back to a content pillar.</p></div>
+      <div class="sum-card"><span class="sum-icon">🔍</span><h4>Audit First</h4><p>Know what you already have before creating new content. Identify gaps, fix priorities, and repurpose what works.</p></div>
+      <div class="sum-card"><span class="sum-icon">📐</span><h4>Match Format to Objective</h4><p>Entertain for awareness, educate for consideration, and convince for purchase. The right format at the right stage matters.</p></div>
+      <div class="sum-card"><span class="sum-icon">📅</span><h4>Calendar = Commitment</h4><p>An editorial calendar and conversation plan ensure consistency. Consistency builds audience habit and brand recall over time.</p></div>
+      <div class="sum-card"><span class="sum-icon">🔄</span><h4>Create, Co-create, Curate</h4><p>A strong content program does all three. Invite your audience in. Share others' ideas with your voice. Build in series, not one-offs.</p></div>
+      <div class="sum-card"><span class="sum-icon">📡</span><h4>Know Your Channels</h4><p>Each platform serves a different audience and content format. Posting frequency matters — and so does knowing when your audience is listening.</p></div>
+      <div class="sum-card"><span class="sum-icon">📊</span><h4>Measure What Matters</h4><p>Track user behavior, engagement, SEO outcomes, and revenue impact. KPIs answer whether your goals are being met.</p></div>
+      <div class="sum-card"><span class="sum-icon">🛠️</span><h4>Use the Right Tools</h4><p>From CMS to analytics to curation — your content tech stack amplifies your reach, consistency, and measurability.</p></div>
+    </div>
+    <div class="home-task">
+      <div>
+        <div class="ht-label">Home Task</div>
+        <div class="ht-text">Read <strong>Chapter 10</strong> of <em>eMarketing: The Essential Guide to Marketing in a Digital World</em> (7th ed., Red &amp; Yellow Creative School of Business)</div>
+      </div>
+      <div style="font-size: 2rem;">📖</div>
+    </div>
+    <div style="margin-top:3rem;background:#fff;border-radius:14px;border:1px solid var(--border);padding:2rem;">
+      <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--maroon);margin-bottom:0.2rem;">Nargiza Islamova</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.25rem;">Digital Marketing · Week 4 · Planning Your Content</div>
+      <div style="font-size:0.72rem;color:var(--muted);line-height:1.8;">
+        <strong style="color:var(--ink);">Content created by Nargiza Islamova, adapted from:</strong><br>
+        • <strong>Week 4 lecture materials</strong> — <em>eMarketing: The Essential Guide to Marketing in a Digital World</em>, 7th ed. (Red &amp; Yellow Creative School of Business)<br>
+        • <strong>Module 4: Digital Marketing Strategy</strong> — Waxman, M. (MKMG 6560, Schulich School of Business, York University)<br>
+        • <strong>Content Rules</strong> — Handley, A. &amp; Chapman, C. C. (2012). John Wiley &amp; Sons. (contentrulesbook.com)<br>
+        • <strong>Content Marketing Institute</strong> — contentmarketinginstitute.com (Definition, history, and best practices)<br>
+        • <strong>Sprout Social</strong> — sproutsocial.com/insights (Social media demographics and Baby Boomer statistics)<br>
+        • <strong>Statista</strong> (2022) — Social media demographic data (Figures 10.9, 10.10)<br>
+        • <strong>Berkowitz, D.</strong> (2015). "From Storytelling to Storymaking." <em>AdAge</em>, March 2015<br>
+        • <strong>Mustache Agency</strong> (2019) — Queen "You Are the Champions" UGC campaign case study<br>
+        • <strong>Red Bull GmbH Annual Report</strong> (2023) — redbullmediahouse.com<br>
+        • <strong>Stackla Consumer Content Report</strong> (2021) — UGC influence statistics<br>
+        • <strong>TINT State of UGC Report</strong> (2022) — tintup.com<br>
+        • <strong>HubSpot</strong> — blog.hubspot.com (Content calendar template; marketing resources)<br>
+        • <strong>Forbes</strong> (2013) — "The Marketing Lesson From Red Bull's Stratos"
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-btn" id="scrollBtn" onclick="nextSection()">Next ↓</button>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const navBtns = document.querySelectorAll('nav button');
+  const pb = document.getElementById('pb');
+  const scrollBtn = document.getElementById('scrollBtn');
+  let current = 0;
+
+  // Intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelector('.reveal')?.classList.add('visible');
+        const idx = [...sections].indexOf(e.target);
+        if (idx !== -1) {
+          current = idx;
+          navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+          pb.style.width = ((idx + 1) / sections.length * 100) + '%';
+          scrollBtn.textContent = idx === sections.length - 1 ? '↑ Top' : 'Next ↓';
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+
+  function scrollTo(idx) {
+    sections[idx].scrollIntoView({ behavior: 'smooth' });
+  }
+  function nextSection() {
+    if (current < sections.length - 1) scrollTo(current + 1);
+    else scrollTo(0);
+  }
+
+  // Three Cs tabs
+  function showC(idx, el) {
+    document.querySelectorAll('.c-tab').forEach((t, i) => {
+      t.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.c-panel').forEach((p, i) => {
+      p.classList.toggle('active', i === idx);
+    });
+  }
+
+  // Brand picker
+  function selectBrand(el) {
+    document.querySelectorAll('.bp-tag').forEach(t => t.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Timer
+  let timerInterval = null;
+  let totalSeconds = 20 * 60;
+  let running = false;
+
+  function updateDisplay() {
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('timerDisplay').textContent = 
+      String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+
+  function startTimer() {
+    if (running) { clearInterval(timerInterval); running = false; return; }
+    running = true;
+    timerInterval = setInterval(() => {
+      if (totalSeconds <= 0) { clearInterval(timerInterval); running = false; return; }
+      totalSeconds--;
+      updateDisplay();
+    }, 1000);
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval); running = false;
+    totalSeconds = 20 * 60; updateDisplay();
+  }
+
+  document.getElementById('timerDisplay').addEventListener('click', startTimer);
+</script>
+</body>
+</html>
